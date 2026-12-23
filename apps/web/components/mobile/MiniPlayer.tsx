@@ -71,7 +71,7 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
 
   return (
     <motion.div
-      className="bg-background border-t border-foreground/10 lg:hidden relative h-16"
+      className="relative h-16 border-t border-foreground/8 bg-background/95 backdrop-blur-xl lg:hidden"
       drag="y"
       dragConstraints={{ top: 0, bottom: 0 }}
       dragElastic={{ top: 0.5, bottom: 0 }}
@@ -82,7 +82,7 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
         {/* Cover art */}
         <div
           onClick={onExpand}
-          className="relative w-12 h-12 flex-shrink-0 bg-foreground/5 border border-foreground/10 overflow-hidden rounded-sm shadow-sm cursor-pointer active:scale-95 transition-transform"
+          className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-foreground/5 shadow-md cursor-pointer transition-transform active:scale-95"
         >
           {coverUrl ? (
             <Image
@@ -101,11 +101,11 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
 
         {/* Title & Artist & Quality */}
         <div onClick={onExpand} className="flex-1 min-w-0 text-left cursor-pointer">
-          <div className="text-[14px] font-medium text-foreground/90 truncate leading-tight mb-0.5">
+          <div className="mb-0.5 truncate text-sm font-semibold leading-tight text-foreground">
             {getTrackTitle(currentTrack)}
           </div>
           <div className="flex items-center gap-2">
-            <div className="text-[12px] text-foreground/40 truncate leading-tight">
+            <div className="truncate text-xs leading-tight text-muted-foreground">
               {getTrackArtists(currentTrack)}
             </div>
             {currentQuality && (
@@ -137,7 +137,7 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
         <button
           onClick={handlePlayPause}
           onTouchEnd={(e) => e.stopPropagation()}
-          className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-foreground text-background active:scale-90 transition-transform"
+          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-background transition-transform active:scale-90"
           aria-label={isPlaying ? "Pause" : "Play"}
         >
           {isPlaying ? (

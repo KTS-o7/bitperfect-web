@@ -66,13 +66,12 @@ function TrackRow({
     <div
       onClick={onClick}
       className={`
-        group relative grid grid-cols-[32px_36px_1fr_60px] lg:grid-cols-[50px_40px_1fr_180px_120px_80px_100px]
+        group relative grid grid-cols-[28px_40px_1fr_56px] lg:grid-cols-[40px_48px_1fr_180px_120px_70px_100px]
         gap-2 lg:gap-4 items-center
-        px-2 lg:px-6 py-2 lg:py-3 border-b border-foreground/10 cursor-pointer
-        transition-all duration-200
-        ${isCurrentTrack ? "border-l-[3px] border-l-foreground pl-[9px] lg:pl-[21px]" : "border-l-[3px] border-l-transparent"}
+        rounded-lg px-2 py-2 lg:px-3 cursor-pointer
+        transition-colors duration-150
+        ${isCurrentTrack ? "bg-foreground/[0.06]" : "hover:bg-foreground/[0.04]"}
         ${isLoading ? "opacity-50 pointer-events-none" : ""}
-        hover:bg-foreground/[0.02]
       `}
     >
       {/* Track Number / Playing Indicator */}
@@ -80,30 +79,30 @@ function TrackRow({
         {isCurrentTrack && isPlaying ? (
           <div className="flex items-end justify-center gap-[3px] h-5">
             <div
-              className="w-1 bg-foreground rounded-full animate-[wave1_0.6s_ease-in-out_infinite]"
+              className="w-1 rounded-full bg-brand animate-[wave1_0.6s_ease-in-out_infinite]"
               style={{ height: "40%" }}
             />
             <div
-              className="w-1 bg-foreground rounded-full animate-[wave2_0.6s_ease-in-out_infinite]"
+              className="w-1 rounded-full bg-brand animate-[wave2_0.6s_ease-in-out_infinite]"
               style={{ height: "100%", animationDelay: "0.1s" }}
             />
             <div
-              className="w-1 bg-foreground rounded-full animate-[wave3_0.6s_ease-in-out_infinite]"
+              className="w-1 rounded-full bg-brand animate-[wave3_0.6s_ease-in-out_infinite]"
               style={{ height: "60%", animationDelay: "0.2s" }}
             />
           </div>
         ) : (
           <span
-            className={`text-sm font-mono transition-colors ${isCurrentTrack ? "text-foreground" : "text-foreground/40 group-hover:text-foreground/70"
+            className={`text-sm tabular-nums transition-colors ${isCurrentTrack ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
               }`}
           >
-            {String(index + 1).padStart(2, "0")}
+            {index + 1}
           </span>
         )}
       </div>
 
       {/* Cover Art - Square */}
-      <div className="w-10 h-10 shrink-0 bg-foreground/5 border border-foreground/10 overflow-hidden">
+      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-foreground/5">
         {coverUrl ? (
           <Image
             src={coverUrl}
@@ -123,13 +122,13 @@ function TrackRow({
       <div className="min-w-0">
         <div className="flex items-center gap-2 mb-1">
           <h3
-            className={`font-medium text-[15px] md:text-[14px] truncate transition-colors tracking-[-0.01em] ${isCurrentTrack ? "text-foreground" : "text-foreground/90 group-hover:text-foreground"
+            className={`truncate text-[15px] font-medium tracking-[-0.01em] transition-colors ${isCurrentTrack ? "text-brand" : "text-foreground group-hover:text-brand"
               }`}
           >
             {getTrackTitle(track)}
           </h3>
           {isExplicit && (
-            <span className="shrink-0 text-[9px] font-bold px-1.5 py-0.5 border border-foreground/20 text-foreground/60 font-mono uppercase tracking-wider">
+            <span className="shrink-0 rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
               E
             </span>
           )}
@@ -141,12 +140,12 @@ function TrackRow({
           {/* Quality Badges on Mobile */}
           <div className="flex items-center gap-1.5 lg:hidden">
             {hasDolbyAtmos && (
-              <span className="text-[9px] font-bold font-mono px-1.5 py-0.5 border border-foreground/20 text-foreground/60 uppercase tracking-wider">
+              <span className="rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
                 ATMOS
               </span>
             )}
             {hasHiRes && (
-              <span className="text-[9px] font-bold font-mono px-1.5 py-0.5 border border-foreground/20 text-foreground/60 uppercase tracking-wider">
+              <span className="rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
                 HI-RES
               </span>
             )}
@@ -162,7 +161,7 @@ function TrackRow({
 
       {/* Album (Hidden on mobile, shown on desktop) */}
       <div className="hidden lg:block min-w-0">
-        <span className="text-[13px] text-foreground/30 group-hover:text-foreground/50 transition-colors italic truncate block">
+        <span className="block truncate text-[13px] italic text-muted-foreground/70 transition-colors group-hover:text-foreground/90">
           {track.album?.title}
         </span>
       </div>
@@ -184,7 +183,7 @@ function TrackRow({
 
       {/* Duration (Hidden on mobile) */}
       <div className="hidden lg:block text-right">
-        <span className="text-[12px] font-mono text-foreground/40 group-hover:text-foreground/60 transition-colors tabular-nums">
+        <span className="text-[12px] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground/80">
           {formatTime(track.duration)}
         </span>
       </div>
@@ -196,11 +195,11 @@ function TrackRow({
             e.stopPropagation();
             openAddToPlaylist(track);
           }}
-          className="p-1 md:p-2 transition-transform active:scale-95 group/playlist"
+          className="rounded-full p-2 transition-transform hover:bg-foreground/10 active:scale-95 group/playlist"
           aria-label="Add to Playlist"
         >
           <ListMusic
-            className="w-3 h-3 md:w-4 md:h-4 text-foreground/20 group-hover/playlist:text-foreground/40 group-hover/playlist:scale-110 transition-all"
+            className="h-3 w-3 text-muted-foreground/60 transition-all group-hover/playlist:scale-110 md:h-4 md:w-4"
           />
         </button>
         <button
@@ -208,13 +207,13 @@ function TrackRow({
             e.stopPropagation();
             toggleLikeTrack(track);
           }}
-          className="p-1 md:p-2 transition-transform active:scale-95 group/heart"
+          className="rounded-full p-2 transition-transform hover:bg-foreground/10 active:scale-95 group/heart"
           aria-label={liked ? "Remove from Favorites" : "Add to Favorites"}
         >
           <Heart
             className={`w-3 h-3 md:w-4 md:h-4 transition-all ${liked
-              ? "fill-red-500 text-red-500 scale-110"
-              : "text-foreground/20 group-hover/heart:text-foreground/40 group-hover/heart:scale-110"
+              ? "scale-110 fill-red-500 text-red-500"
+              : "text-muted-foreground/60 transition-all group-hover/heart:scale-110"
               }`}
           />
         </button>
@@ -224,14 +223,14 @@ function TrackRow({
             downloadTrack(track);
           }}
           disabled={isThisDownloading}
-          className="p-1 md:p-2 transition-transform active:scale-95 group/dl"
+          className="rounded-full p-2 transition-transform hover:bg-foreground/10 active:scale-95 group/dl"
           aria-label="Download track"
         >
           {isThisDownloading ? (
             <Loader2 className="w-3 h-3 md:w-4 md:h-4 text-foreground/40 animate-spin" />
           ) : (
             <Download
-              className="w-3 h-3 md:w-4 md:h-4 text-foreground/20 group-hover/dl:text-foreground/40 group-hover/dl:scale-110 transition-all"
+              className="h-3 w-3 text-muted-foreground/60 transition-all group-hover/dl:scale-110 md:h-4 md:w-4"
             />
           )}
         </button>

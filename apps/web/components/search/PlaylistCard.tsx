@@ -1,7 +1,6 @@
 import React, { memo } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { api } from "@/lib/api";
+import { MediaCard } from "@/components/media/MediaCard";
 
 interface Playlist {
   uuid: string;
@@ -25,93 +24,27 @@ interface PlaylistCardProps {
 
 function PlaylistCard({ playlist }: PlaylistCardProps) {
   const coverImage = playlist.squareImage || playlist.image;
-  const coverUrl =
-    coverImage
-      ? api.getCoverUrl(coverImage, "750")
-      : "/placeholder-playlist.png";
-
-  const formatDuration = (seconds: number) => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    if (hours > 0) {
-      return `${hours}h ${minutes}m`;
-    }
-    return `${minutes}m`;
-  };
+  const coverUrl = coverImage
+    ? api.getCoverUrl(coverImage, "750")
+    : "/placeholder-playlist.png";
 
   return (
-    <Link
+    <MediaCard
       href={`/playlist/${playlist.uuid}`}
-      className="group block h-full outline-none"
-    >
-      {/* Brutalist Minimal Playlist Card */}
-      <div className="h-full flex flex-col border border-foreground/10 bg-background transition-all duration-200 hover:bg-foreground/[0.02]">
-        {/* Playlist Cover */}
-        <div className="relative w-full aspect-square overflow-hidden border-b border-foreground/10 bg-foreground/5 flex-shrink-0">
-          <Image
-            src={coverUrl}
-            alt={playlist.title}
-            fill
-            sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-cover"
-            onError={(e) => {
-              const target = e.target as HTMLImageElement;
-              target.src = "/placeholder-playlist.png";
-            }}
-          />
-        </div>
-
-        {/* Playlist Info - Data-Focused Layout */}
-        <div className="p-4 space-y-3 flex-1 flex flex-col">
-          {/* Type Label */}
-          <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono">
-            PLAYLIST
-          </div>
-
-          {/* Playlist Title */}
-          <h3 className="font-medium text-sm leading-tight line-clamp-2 text-foreground/90 group-hover:text-foreground transition-colors duration-200">
-            {playlist.title}
-          </h3>
-
-          {/* Creator Name */}
-          {playlist.creator && (
-            <p className="text-xs text-foreground/50 line-clamp-1 group-hover:text-foreground/70 transition-colors duration-200">
-              {playlist.creator.name}
-            </p>
-          )}
-
-          {/* Playlist Metadata - Structured Grid */}
-          <div className="flex items-center gap-4 pt-3 border-t border-foreground/10 mt-auto">
-            {playlist.numberOfTracks && (
-              <div className="flex-1">
-                <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-1">
-                  TRACKS
-                </div>
-                <div className="text-xs font-mono tabular-nums text-foreground/60">
-                  {playlist.numberOfTracks}
-                </div>
-              </div>
-            )}
-            {playlist.duration && (
-              <div className="flex-1">
-                <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-1">
-                  DURATION
-                </div>
-                <div className="text-xs font-mono tabular-nums text-foreground/60">
-                  {formatDuration(playlist.duration)}
-                </div>
-              </div>
-            )}
-            {!playlist.numberOfTracks && !playlist.duration && (
-              <div className="h-[34px]" />
-            )}
-          </div>
-        </div>
-      </div>
-    </Link>
+      imageSrc={coverUrl}
+      imageAlt={playlist.title}
+      title={playlist.title}
+      subtitle={
+        playlist.creator?.name
+          ? `By ${playlist.creator.name}`
+          : playlist.numberOfTracks
+            ? `${playlist.numberOfTracks} tracks`
+            : "Playlist"
+      }
+    />
   );
 }
 
-PlaylistCard.displayName = 'PlaylistCard';
+PlaylistCard.displayName = "PlaylistCard";
 
 export default memo(PlaylistCard);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { Search, X, ArrowLeft } from "lucide-react";
+import { Search, X, ArrowLeft, AudioLines } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 interface MobileSearchHeaderProps {
@@ -59,8 +59,8 @@ export function MobileSearchHeader({
   }, [isExpanded, handleCollapse]);
 
   return (
-    <header className="sticky top-0 z-30 bg-background border-b border-foreground/10 lg:hidden">
-      <div className="px-6 py-3">
+    <header className="sticky top-0 z-30 border-b border-foreground/8 bg-background/85 backdrop-blur-xl lg:hidden">
+      <div className="px-4 py-3">
         <AnimatePresence mode="wait">
           {isExpanded ? (
             <motion.form
@@ -76,7 +76,7 @@ export function MobileSearchHeader({
               <button
                 type="button"
                 onClick={handleCollapse}
-                className="w-10 h-10 flex items-center justify-center text-foreground/70 active:bg-foreground/10 -ml-2"
+                className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground active:bg-foreground/10"
                 aria-label="Close search"
               >
                 <ArrowLeft className="w-5 h-5" />
@@ -96,11 +96,7 @@ export function MobileSearchHeader({
                   autoCapitalize="off"
                   spellCheck={false}
                   enterKeyHint="search"
-                  className="w-full py-2 text-base font-mono uppercase tracking-wider
-                           bg-transparent border-b-2 border-foreground
-                           text-foreground placeholder-foreground/30
-                           focus:outline-none
-                           disabled:opacity-50"
+                  className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-4 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-foreground/25 disabled:opacity-50"
                 />
 
                 {/* Clear button */}
@@ -108,7 +104,7 @@ export function MobileSearchHeader({
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-foreground/40"
+                    className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground"
                     aria-label="Clear search"
                   >
                     <X className="w-5 h-5" />
@@ -126,28 +122,19 @@ export function MobileSearchHeader({
               className="flex items-center justify-between"
             >
               {/* Logo */}
-              <div className="flex items-center gap-3">
-                {/* VHS Cassette Logo */}
-                <div className="flex flex-col gap-[2px]">
-                  <div className="w-3 h-[2px] bg-[#FF9FCF]" />
-                  <div className="w-3 h-[2px] bg-[#9AC0FF]" />
-                  <div className="w-3 h-[2px] bg-[#7FEDD0]" />
-                </div>
-
-                <div>
-                  <h1 className="text-sm font-medium uppercase tracking-widest text-foreground leading-tight">
-                    BITPERFECT
-                  </h1>
-                  <p className="text-[8px] uppercase tracking-widest text-foreground/40">
-                    HI-FI SEARCH
-                  </p>
-                </div>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-background">
+                  <AudioLines className="h-4 w-4" />
+                </span>
+                <h1 className="text-[15px] font-semibold tracking-tight text-foreground">
+                  bitperfect
+                </h1>
               </div>
 
               {/* Search button */}
               <button
                 onClick={handleExpand}
-                className="w-10 h-10 flex items-center justify-center text-foreground/60 active:bg-foreground/10"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground active:bg-foreground/10"
                 aria-label="Open search"
               >
                 <Search className="w-5 h-5" />
@@ -158,9 +145,9 @@ export function MobileSearchHeader({
 
         {/* Loading indicator */}
         {isLoading && (
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground/10 overflow-hidden">
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden bg-foreground/10">
             <motion.div
-              className="h-full bg-foreground w-1/3"
+              className="h-full w-1/3 bg-brand"
               animate={{ x: ["-100%", "400%"] }}
               transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
             />

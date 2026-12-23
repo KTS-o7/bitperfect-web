@@ -66,11 +66,13 @@ export default function ArchivePage() {
         <Header showBack />
 
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
             Second source
           </p>
-          <h1 className="mt-2 text-3xl font-medium">Internet Archive</h1>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-foreground/50">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">
+            Internet Archive
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             A second source that does not depend on the hi-fi API mirrors being
             online. Archive items with real FLAC files stream straight from
             archive.org. No account, no key.
@@ -83,24 +85,22 @@ export default function ArchivePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Album, artist or track"
-              className="w-full border border-foreground/15 bg-foreground/[0.02] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:border-foreground/40"
+              className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
             />
           </form>
 
           {error && (
-            <p className="mt-4 border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-400">
+            <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {error}
             </p>
           )}
 
           {loading && (
-            <p className="mt-6 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
-              Searching…
-            </p>
+            <p className="mt-6 text-sm text-muted-foreground">Searching…</p>
           )}
 
           {searched && !loading && results.length === 0 && !error && (
-            <p className="mt-6 text-xs text-foreground/40">
+            <p className="mt-6 text-sm text-muted-foreground">
               No FLAC items matched that search.
             </p>
           )}
@@ -109,17 +109,17 @@ export default function ArchivePage() {
             {results.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-4 border border-foreground/10 bg-foreground/[0.02] p-3 transition-colors hover:border-foreground/30"
+                className="flex items-center gap-4 rounded-lg bg-foreground/[0.03] p-3 transition-colors hover:bg-foreground/[0.07]"
               >
                 <img
                   src={item.coverUrl}
                   alt=""
-                  className="h-14 w-14 shrink-0 object-cover"
+                  className="h-14 w-14 shrink-0 rounded-md object-cover"
                   loading="lazy"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{item.title}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-foreground/50">
+                  <p className="truncate text-sm font-semibold">{item.title}</p>
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {item.artist ?? "Unknown creator"}
                     {item.meta?.year ? ` · ${item.meta.year}` : ""}
                   </p>
@@ -127,7 +127,7 @@ export default function ArchivePage() {
                 <button
                   onClick={() => handlePlay(item)}
                   disabled={loadingItem === item.id}
-                  className="flex shrink-0 items-center gap-2 border border-foreground/20 px-4 py-2 text-[10px] font-mono uppercase tracking-[0.15em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-50"
+                  className="flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-transform hover:scale-105 disabled:opacity-50"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {loadingItem === item.id ? "Loading" : "Play"}

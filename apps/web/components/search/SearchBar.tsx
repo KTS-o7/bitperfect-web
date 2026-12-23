@@ -1,14 +1,21 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { Search, X } from "lucide-react";
+import { Loader2, Search, X } from "lucide-react";
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
   isLoading?: boolean;
+  size?: "sm" | "lg";
+  placeholder?: string;
 }
 
-export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
+export function SearchBar({
+  onSearch,
+  isLoading = false,
+  size = "sm",
+  placeholder = "Songs, albums or artists",
+}: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
@@ -22,75 +29,62 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
     [query, onSearch],
   );
 
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setQuery(e.target.value);
-    },
-    [],
-  );
-
   const handleClear = useCallback(() => {
     setQuery("");
   }, []);
 
+  const large = size === "lg";
+
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-3xl">
+    <form onSubmit={handleSubmit} className="w-full">
       <div className="relative">
-        <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
-          <Search
-            className={`w-4 h-4 transition-colors duration-200 ${
-              isFocused ? "text-foreground" : "text-foreground/40"
-            }`}
-          />
-        </div>
+        <Search
+          className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors ${
+            isFocused ? "text-foreground" : ""
+          } ${large ? "h-5 w-5" : "h-4 w-4"}`}
+        />
 
         <input
-          type="text"
+          type="search"
           value={query}
-          onChange={handleChange}
+          onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          placeholder="SEARCH MUSIC"
+          placeholder={placeholder}
           disabled={isLoading}
-          className={`w-full pl-11 pr-32 py-3 text-sm font-mono uppercase tracking-wider
-                     bg-transparent border-b-2 transition-colors duration-200
-                     text-foreground placeholder-foreground/30
-                     focus:outline-none
-                     disabled:opacity-50 disabled:cursor-not-allowed
-                     ${isFocused ? "border-foreground" : "border-foreground/20"}
-                     hover:border-foreground/40`}
+          className={`w-full rounded-full border bg-foreground/5 pl-11 pr-28 text-foreground placeholder:text-muted-foreground outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+            large
+              ? "py-4 text-base focus:bg-foreground/[0.08]"
+              : "py-2.5 text-sm focus:bg-foreground/[0.08]"
+          } ${
+            isFocused
+              ? "border-foreground/25"
+              : "border-foreground/10 hover:border-foreground/20"
+          }`}
         />
 
         {query && !isLoading && (
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-24 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground transition-colors duration-200"
+            aria-label="Clear search"
+            className="absolute right-[6.5rem] top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         )}
 
         <button
           type="submit"
           disabled={isLoading || !query.trim()}
-          className={`absolute right-0 top-1/2 -translate-y-1/2
-                     px-4 py-1.5 border
-                     text-[10px] font-mono uppercase tracking-widest
-                     transition-colors duration-200
-                     ${
-                       query.trim() && !isLoading
-                         ? "bg-foreground text-background border-foreground hover:opacity-90"
-                         : "bg-transparent text-foreground/30 border-foreground/20 cursor-not-allowed"
-                     }`}
+          aria-label="Search"
+          className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-foreground px-4 font-semibold text-background transition-opacity hover:opacity-85 disabled:opacity-30"
+          style={{ height: large ? 40 : 34 }}
         >
           {isLoading ? (
-            <span className="flex items-center gap-2">
-              <span className="inline-block w-3 h-3 border border-foreground/30 border-t-foreground animate-spin" />
-              SEARCHING
-            </span>
+            <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
-            "SEARCH"
+            <span className={large ? "text-sm" : "text-xs"}>Search</span>
           )}
         </button>
       </div>
