@@ -1,7 +1,7 @@
 // apps/web/app/playlist/[id]/PlaylistClientLocal.tsx
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { usePersistence } from "@/contexts/PersistenceContext";
 import { Header } from "@/components/layout/Header";
 import { Track } from "@bitperfect/shared/api";
@@ -37,18 +37,11 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
     const { currentTrack } = useQueue();
     const { isPlaying } = usePlaybackState();
     const { success } = useToast();
-    const [playlist, setPlaylist] = useState(() => getPlaylist(playlistId));
+    const [playlist] = useState(() => getPlaylist(playlistId));
     const [showMenu, setShowMenu] = useState(false);
     const [showQRCode, setShowQRCode] = useState(false);
     const [showScanner, setShowScanner] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
-
-    useEffect(() => {
-        const refreshedPlaylist = getPlaylist(playlistId);
-        if (refreshedPlaylist) {
-            setPlaylist(refreshedPlaylist);
-        }
-    }, [playlistId, getPlaylist]);
 
     // Convert stored tracks to Track format
     const tracks = playlist?.tracks?.map(convertToTrack) || [];

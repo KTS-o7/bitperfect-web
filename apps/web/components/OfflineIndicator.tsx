@@ -1,32 +1,47 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { WifiOff, Wifi } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
+function subscribeToConnection(callback: () => void) {
+    window.addEventListener("online", callback);
+    window.addEventListener("offline", callback);
+    return () => {
+        window.removeEventListener("online", callback);
+        window.removeEventListener("offline", callback);
+    };
+}
+
+function getConnectionSnapshot() {
+    return !navigator.onLine;
+}
+
+function getServerConnectionSnapshot() {
+    return false;
+}
+
 export function OfflineIndicator() {
-    const [isOffline, setIsOffline] = useState(false);
+    const isOffline = useSyncExternalStore(
+        subscribeToConnection,
+        getConnectionSnapshot,
+        getServerConnectionSnapshot
+    );
     const [showReconnected, setShowReconnected] = useState(false);
+    const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
-        // Check current state immediately (guard for SSR)
-        if (typeof navigator !== "undefined") {
-            setIsOffline(!navigator.onLine);
-        }
-
         const handleOnline = () => {
-            setIsOffline(false);
             setShowReconnected(true);
-            setTimeout(() => setShowReconnected(false), 3000);
+            if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+            toastTimerRef.current = setTimeout(() => setShowReconnected(false), 3000);
         };
-        const handleOffline = () => setIsOffline(true);
 
         window.addEventListener("online", handleOnline);
-        window.addEventListener("offline", handleOffline);
 
         return () => {
             window.removeEventListener("online", handleOnline);
-            window.removeEventListener("offline", handleOffline);
+            if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
         };
     }, []);
 

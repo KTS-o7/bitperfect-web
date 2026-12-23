@@ -248,10 +248,10 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
   const [activeTab, setActiveTab] = useState<"queue" | "lyrics">("queue");
   const [expandedTab, setExpandedTab] = useState<Tab>(null); // Mobile only
 
-  // Reset to queue tab when current track has no lyrics
-  useEffect(() => {
-    if (!hasLyrics && activeTab === "lyrics") setActiveTab("queue");
-  }, [hasLyrics, activeTab]);
+  // Fall back to the queue tab when the current track has no lyrics.
+  // Derived during render instead of resetting state in an effect.
+  const visibleTab: "queue" | "lyrics" =
+    !hasLyrics && activeTab === "lyrics" ? "queue" : activeTab;
 
   // DnD sensors
   const sensors = useSensors(
@@ -372,13 +372,13 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
               <div className="flex gap-8">
                 <button
                   onClick={() => setActiveTab("queue")}
-                  className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${activeTab === "queue"
+                  className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${visibleTab === "queue"
                     ? "text-foreground"
                     : "text-foreground/40 hover:text-foreground/70"
                     }`}
                 >
                   Queue
-                  {activeTab === "queue" && (
+                  {visibleTab === "queue" && (
                     <motion.div
                       layoutId="desktopTabUnderline"
                       className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground"
@@ -389,13 +389,13 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                 {hasLyrics && (
                   <button
                     onClick={() => setActiveTab("lyrics")}
-                    className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${activeTab === "lyrics"
+                    className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${visibleTab === "lyrics"
                       ? "text-foreground"
                       : "text-foreground/40 hover:text-foreground/70"
                       }`}
                   >
                     Lyrics
-                    {activeTab === "lyrics" && (
+                    {visibleTab === "lyrics" && (
                       <motion.div
                         layoutId="desktopTabUnderline"
                         className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground"
@@ -580,7 +580,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
 
             {/* Right: Queue or Lyrics */}
             <div className="flex flex-col w-1/2 h-full overflow-hidden border-l border-foreground/10">
-              {activeTab === "queue" && (
+              {visibleTab === "queue" && (
                 <DndContext
                   sensors={sensors}
                   collisionDetection={closestCenter}
@@ -609,7 +609,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                 </DndContext>
               )}
 
-              {activeTab === "lyrics" && (
+              {visibleTab === "lyrics" && (
                 <LyricsPanel
                   track={currentTrack}
                   lyrics={lyrics}

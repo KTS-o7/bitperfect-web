@@ -131,7 +131,7 @@ export const storage = {
 function migrateData(oldData: VersionedData): UserData {
     if (!oldData.data) return DEFAULT_USER_DATA;
     
-    let migrated = { ...oldData.data };
+    const migrated = { ...oldData.data };
     
     if (oldData.version < 1) {
         // Future migrations go here

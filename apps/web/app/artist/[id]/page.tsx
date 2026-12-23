@@ -20,18 +20,20 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
         notFound();
     }
 
+    let artistData: Awaited<ReturnType<typeof getArtistCached>> | null = null;
+
     try {
-        const artistData = await getArtistCached(artistId);
-
-        if (!artistData) {
-            notFound();
-        }
-
-        return <ArtistClient artistData={artistData} />;
+        artistData = await getArtistCached(artistId);
     } catch (error) {
         console.error("Failed to load artist:", error);
         notFound();
     }
+
+    if (!artistData) {
+        notFound();
+    }
+
+    return <ArtistClient artistData={artistData} />;
 }
 
 export async function generateMetadata({

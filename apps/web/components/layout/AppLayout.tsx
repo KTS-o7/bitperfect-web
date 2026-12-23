@@ -1,12 +1,13 @@
 "use client";
 
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useState } from "react";
 import dynamic from "next/dynamic";
 import { MiniPlayer } from "@/components/mobile/MiniPlayer";
 import { InstallPrompt } from "@/components/mobile/InstallPrompt";
 import { MobileNav } from "@/components/mobile/MobileNav";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { useQueue } from "@/contexts/AudioPlayerContext";
+import { useIsHydrated } from "@/hooks/useIsHydrated";
 
 // Dynamic import for desktop audio player
 const AudioPlayer = dynamic(
@@ -33,11 +34,7 @@ interface AppLayoutProps {
 export default function AppLayout({ children }: AppLayoutProps) {
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const { currentTrack } = useQueue();
-  const [hasHydrated, setHasHydrated] = useState(false);
-
-  useEffect(() => {
-    setHasHydrated(true);
-  }, []);
+  const hasHydrated = useIsHydrated();
 
   const handleExpandPlayer = () => {
     setIsFullscreenOpen(true);

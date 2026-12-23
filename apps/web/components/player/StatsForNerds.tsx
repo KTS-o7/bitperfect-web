@@ -169,7 +169,7 @@ export function StatsForNerds({ isOpen, onClose }: StatsForNerdsProps) {
 
         {/* Footer hint */}
         <div className="mt-4 pt-3 border-t border-lime-900/50 text-[10px] text-lime-600 text-center">
-          Press ESC or 'i' to close
+          Press ESC or &apos;i&apos; to close
         </div>
       </div>
     </div>

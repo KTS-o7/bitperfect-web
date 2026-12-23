@@ -6,10 +6,14 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:web": "bun run dev --filter=@bitperfect/web",
-    "build:web": "bun run build --filter=@bitperfect/web",
     "dev": "turbo run dev",
-    "build": "turbo run build"
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test:run",
+    "typecheck": "turbo run typecheck",
+    "dev:web": "turbo run dev --filter=@bitperfect/web",
+    "build:web": "turbo run build --filter=@bitperfect/web",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run build"
   },
   "devDependencies": {
     "turbo": "^2"

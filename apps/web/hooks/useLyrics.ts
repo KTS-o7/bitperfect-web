@@ -8,7 +8,6 @@ export function useLyrics(
   isPlaying: boolean
 ) {
   const [lyrics, setLyrics] = useState<LyricsData | null>(null);
-  const [currentLineIndex, setCurrentLineIndex] = useState<number>(-1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const previousTrackIdRef = useRef<number | null>(null);
@@ -31,14 +30,12 @@ export function useLyrics(
         isLoading: true,
         error: null,
         lyrics: null,
-        currentLineIndex: -1,
       };
 
       // Set all loading states at once
       setIsLoading(initialState.isLoading);
       setError(initialState.error);
       setLyrics(initialState.lyrics);
-      setCurrentLineIndex(initialState.currentLineIndex);
 
       try {
         const data = await api.fetchLyrics(currentTrack, controller.signal);
@@ -64,16 +61,10 @@ export function useLyrics(
     };
   }, [currentTrack]);
 
-  // Update current line based on playback time
-  useEffect(() => {
-    if (!lyrics?.parsed) {
-      setCurrentLineIndex(-1);
-      return;
-    }
-
-    const newIndex = getCurrentLineIndex(lyrics.parsed, currentTime);
-    setCurrentLineIndex((prev) => (prev !== newIndex ? newIndex : prev));
-  }, [currentTime, lyrics?.parsed]); // Use lyrics.parsed instead of lyrics object
+  // Current line is derived from the lyrics and the playback position.
+  const currentLineIndex = lyrics?.parsed
+    ? getCurrentLineIndex(lyrics.parsed, currentTime)
+    : -1;
 
   const hasLyrics = Boolean(lyrics?.lyrics || lyrics?.parsed);
   const hasSyncedLyrics = Boolean(lyrics?.parsed && lyrics.parsed.length > 0);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { decodePlaylistFromShare, SharedPlaylist } from "@/lib/shareLinks";
 import { Header } from "@/components/layout/Header";
 import { ListMusic, Play, Plus } from "lucide-react";
@@ -9,26 +9,38 @@ import { usePersistence } from "@/contexts/PersistenceContext";
 import { Track } from "@bitperfect/shared/api";
 import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
+import { useIsHydrated } from "@/hooks/useIsHydrated";
+
+function subscribeToHash(callback: () => void) {
+    window.addEventListener("hashchange", callback);
+    return () => {
+        window.removeEventListener("hashchange", callback);
+    };
+}
+
+function getHashSnapshot() {
+    return window.location.hash.slice(1);
+}
+
+function getServerHashSnapshot() {
+    return "";
+}
 
 export default function SharedPlaylistPage() {
-    const [playlist, setPlaylist] = useState<SharedPlaylist | null>(null);
-    const [isValid, setIsValid] = useState(true);
+    const isHydrated = useIsHydrated();
+    const hash = useSyncExternalStore(
+        subscribeToHash,
+        getHashSnapshot,
+        getServerHashSnapshot
+    );
     const { setQueue } = useAudioPlayerActions();
     const { createPlaylist, addTrackToPlaylist } = usePersistence();
 
-    useEffect(() => {
-        const hash = window.location.hash.slice(1);
-        if (hash) {
-            const decoded = decodePlaylistFromShare(hash);
-            if (decoded) {
-                setPlaylist(decoded);
-            } else {
-                setIsValid(false);
-            }
-        } else {
-            setIsValid(false);
-        }
-    }, []);
+    const decoded = hash ? decodePlaylistFromShare(hash) : null;
+    const playlist: SharedPlaylist | null = decoded;
+    // The hash only exists in the browser, so before hydration we stay in the
+    // loading state instead of claiming the link is invalid.
+    const isValid = !isHydrated ? true : hash !== "" && decoded !== null;
 
     const handlePlayAll = () => {
         if (playlist) {
