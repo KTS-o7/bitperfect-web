@@ -54,6 +54,13 @@ The app will be available at `http://localhost:3000`.
 | `bun run build:web` | Build the web app for production |
 | `bun run dev` | Run all workspaces in dev mode (Turborepo) |
 | `bun run build` | Build all workspaces (Turborepo) |
+| `bun run lint` | ESLint across workspaces |
+| `bun run typecheck` | `tsc --noEmit` across workspaces |
+| `bun run test` | Run the test suite once (Vitest) |
+| `bun run check` | lint → typecheck → test → build |
+
+`bun install --frozen-lockfile` is the CI-style install. `bun.lock` is the only
+lockfile in the repo.
 
 ## App Routes
 
@@ -65,6 +72,8 @@ The app will be available at `http://localhost:3000`.
 | `/playlist/[id]` | Playlist detail page |
 | `/library` | User's saved library |
 | `/settings` | App settings and preferences |
+| `/archive` | Internet Archive source: search FLAC items and play them |
+| `/sites` | Directory of 225 lossless, OST, radio and audio-tool links |
 
 ## Key Features
 
@@ -106,7 +115,26 @@ packages/shared/
 
 ## Backend Instances
 
-The app connects to multiple music backend instances defined in `instances.json`. The API client automatically selects an available instance.
+The app connects to multiple music backend instances defined in `apps/web/instances.json`. The API client automatically selects an available instance, retrying the next one when an instance fails or rate-limits.
+
+These mirrors are community-run and go down often. `/archive` is a second source that does not depend on them: it searches the Internet Archive for items with real FLAC files and streams them directly.
+
+Sources are pluggable. `packages/shared/sources/` defines the `MusicSource`
+interface; each source exposes its own shape and normalises into `Track`
+objects. A track can carry a direct `streamUrl`, which the player uses as-is.
+
+## Cloud Sync and Auth
+
+Sign-in and cloud sync are optional. The provider sits behind the `CloudAuth`
+interface in `apps/web/lib/cloud/`:
+
+- `supabase.ts` — the Supabase implementation (current provider)
+- `disabled.ts` — local-only mode, used when no provider is configured
+
+Without `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` the app
+builds, runs and keeps everything on the device: sign-in is hidden and sync is
+disabled. Add another provider (Cloudflare Workers + D1, for example) by
+implementing `CloudAuth` and registering it in `apps/web/lib/cloud/index.ts`.
 
 ## Documentation
 

@@ -1,17 +1,18 @@
 // apps/web/contexts/AuthContext.tsx
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
-import { User, AuthError } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/client';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { getCloudAuth, CloudAuthResult, CloudUser } from '@/lib/cloud';
 import { syncToCloud } from '@/lib/db/sync';
 
 interface AuthContextType {
-  user: User | null;
+  user: CloudUser | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<{ error: AuthError | null }>;
-  signup: (email: string, password: string, name?: string) => Promise<{ error: AuthError | null }>;
+  /** False when no cloud provider is configured: the app runs local-only. */
+  isCloudEnabled: boolean;
+  login: (email: string, password: string) => Promise<CloudAuthResult>;
+  signup: (email: string, password: string, name?: string) => Promise<CloudAuthResult>;
   logout: () => Promise<void>;
   loginWithGoogle: () => Promise<void>;
 }
@@ -19,43 +20,37 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const supabase = useRef(createClient()).current;
+  const cloud = getCloudAuth();
+  const [user, setUser] = useState<CloudUser | null>(null);
+  // Nothing to wait for when there is no provider: start settled.
+  const [isLoading, setIsLoading] = useState(() => cloud.enabled);
 
   useEffect(() => {
+    if (!cloud.enabled) {
+      return;
+    }
+
     let initialLoad = true;
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+    return cloud.onAuthStateChange((session) => {
+      setUser(session.user);
       if (initialLoad) {
         setIsLoading(false);
         initialLoad = false;
       }
     });
+  }, [cloud]);
 
-    return () => subscription.unsubscribe();
-  }, [supabase]);
-
-  const login = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    return { error };
+  const login = async (email: string, password: string): Promise<CloudAuthResult> => {
+    return cloud.signIn(email, password);
   };
 
-  const signup = async (email: string, password: string, name?: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: name,
-        },
-      },
-    });
-    return { error };
+  const signup = async (
+    email: string,
+    password: string,
+    name?: string
+  ): Promise<CloudAuthResult> => {
+    return cloud.signUp(email, password, name);
   };
 
   const logout = async () => {
@@ -67,22 +62,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         console.error('[Auth] Failed to sync before logout:', error);
       }
     }
-    await supabase.auth.signOut();
+    await cloud.signOut();
   };
 
   const loginWithGoogle = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
+    await cloud.signInWithGoogle();
   };
 
   const value: AuthContextType = {
     user,
     isLoading,
     isAuthenticated: !!user,
+    isCloudEnabled: cloud.enabled,
     login,
     signup,
     logout,

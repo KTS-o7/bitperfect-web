@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 
 export default function LoginPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isCloudEnabled } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -46,7 +46,18 @@ export default function LoginPage() {
           </div>
 
           <div className="p-8 border border-foreground/10 bg-foreground/[0.02]">
-            <LoginForm />
+            {isCloudEnabled ? (
+              <LoginForm />
+            ) : (
+              <div className="space-y-4 text-center">
+                <p className="text-sm text-foreground/70">
+                  Cloud sign-in is not configured for this build.
+                </p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+                  Your library, playlists and history still work — they stay on this device.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="text-center">
