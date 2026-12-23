@@ -7,3 +7,8 @@ export {
   getArchiveTracks,
   getArchiveHighlights,
 } from "./archive";
+export {
+  itunesSource,
+  searchItunes,
+  type ItunesEntity,
+} from "./itunes";

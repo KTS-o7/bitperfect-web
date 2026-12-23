@@ -164,15 +164,25 @@ function MobileTrackRow({
         `}
       >
         {/* Cover Art - 48px for better touch */}
-        <div className="relative w-12 h-12 flex-shrink-0 bg-foreground/5 border border-foreground/10 overflow-hidden">
+        <div className="relative w-12 h-12 flex-shrink-0 bg-foreground/5 border border-foreground/10 overflow-hidden rounded-md">
           {coverUrl ? (
-            <Image
-              src={coverUrl}
-              alt={track.album?.title || "Album cover"}
-              width={48}
-              height={48}
-              className="w-full h-full object-cover"
-            />
+            coverUrl.startsWith("https://resources.tidal.com") ? (
+              <Image
+                src={coverUrl}
+                alt={track.album?.title || "Album cover"}
+                width={48}
+                height={48}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={coverUrl}
+                alt={track.album?.title || "Album cover"}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            )
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <Disc className="w-5 h-5 text-foreground/20" />

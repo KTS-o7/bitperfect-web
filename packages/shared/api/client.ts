@@ -65,7 +65,7 @@ export class LosslessAPI {
       throw new Error("No API instances configured.");
     }
 
-    const maxRetries = 3;
+    const maxRetries = 2;
     let lastError: Error | null = null;
 
     for (const baseUrl of instances) {
@@ -76,7 +76,7 @@ export class LosslessAPI {
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
           const perAttemptController = new AbortController();
-          const timeoutId = setTimeout(() => perAttemptController.abort(), 5000);
+          const timeoutId = setTimeout(() => perAttemptController.abort(), 3500);
 
           const anySignal = (AbortSignal as unknown as { any?: (s: AbortSignal[]) => AbortSignal }).any;
           const effectiveSignal =
@@ -134,7 +134,7 @@ export class LosslessAPI {
               throw error;
             }
             // Per-attempt timeout: treat as transient and advance to next instance
-            lastError = new Error(`Request timed out after 5s: ${url}`);
+            lastError = new Error(`Request timed out after 3.5s: ${url}`);
             break; // no point retrying the same slow instance
           }
 
@@ -634,7 +634,12 @@ export class LosslessAPI {
   getCoverUrl(id: string | number, size: string = "1280"): string {
     if (!id) return "";
 
-    const formattedId = String(id).replace(/-/g, "/");
+    const idStr = String(id);
+    if (idStr.startsWith("http://") || idStr.startsWith("https://")) {
+      return idStr;
+    }
+
+    const formattedId = idStr.replace(/-/g, "/");
     return `https://resources.tidal.com/images/${formattedId}/${size}x${size}.jpg`;
   }
 

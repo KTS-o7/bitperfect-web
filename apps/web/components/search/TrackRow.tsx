@@ -104,13 +104,23 @@ function TrackRow({
       {/* Cover Art - Square */}
       <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-foreground/5">
         {coverUrl ? (
-          <Image
-            src={coverUrl}
-            alt={track.album?.title || "Album cover"}
-            width={40}
-            height={40}
-            className="w-full h-full object-cover"
-          />
+          coverUrl.startsWith("https://resources.tidal.com") ? (
+            <Image
+              src={coverUrl}
+              alt={track.album?.title || "Album cover"}
+              width={40}
+              height={40}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={coverUrl}
+              alt={track.album?.title || "Album cover"}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          )
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <Disc className="w-4 h-4 text-foreground/20" />
@@ -127,6 +137,16 @@ function TrackRow({
           >
             {getTrackTitle(track)}
           </h3>
+          {track.source === "itunes" && (
+            <span className="shrink-0 rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Preview
+            </span>
+          )}
+          {track.source === "archive" && (
+            <span className="shrink-0 rounded-full border border-brand/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-brand">
+              FLAC
+            </span>
+          )}
           {isExplicit && (
             <span className="shrink-0 rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
               E
@@ -139,6 +159,11 @@ function TrackRow({
           </span>
           {/* Quality Badges on Mobile */}
           <div className="flex items-center gap-1.5 lg:hidden">
+            {track.source === "itunes" && (
+              <span className="rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Preview
+              </span>
+            )}
             {hasDolbyAtmos && (
               <span className="rounded-full border border-foreground/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
                 ATMOS
