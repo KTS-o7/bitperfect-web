@@ -117,7 +117,7 @@ describe('syncToCloud deletes unliked tracks from Supabase', () => {
     mockStorage.load.mockReturnValue(emptyLocalData);
 
     const supabase = buildSupabaseMock();
-    mockCreateClient.mockReturnValue(supabase as ReturnType<typeof createClient>);
+    mockCreateClient.mockReturnValue(supabase as unknown as ReturnType<typeof createClient>);
 
     await syncToCloud();
 
@@ -147,7 +147,7 @@ describe('syncToCloud deletes removed playlists from Supabase', () => {
     mockStorage.load.mockReturnValue(emptyLocalData);
 
     const supabase = buildSupabaseMock();
-    mockCreateClient.mockReturnValue(supabase as ReturnType<typeof createClient>);
+    mockCreateClient.mockReturnValue(supabase as unknown as ReturnType<typeof createClient>);
 
     await syncToCloud();
 
@@ -186,7 +186,7 @@ describe('syncFromCloud merges history from cloud', () => {
       user_settings: { data: null, error: null },
       listening_history: { data: [historyEntry], error: null },
     });
-    mockCreateClient.mockReturnValue(supabase as ReturnType<typeof createClient>);
+    mockCreateClient.mockReturnValue(supabase as unknown as ReturnType<typeof createClient>);
 
     mockStorage.load.mockReturnValue(emptyLocalData);
 
@@ -213,7 +213,7 @@ describe('syncToCloud uploads history to listening_history', () => {
     });
 
     const supabase = buildSupabaseMock();
-    mockCreateClient.mockReturnValue(supabase as ReturnType<typeof createClient>);
+    mockCreateClient.mockReturnValue(supabase as unknown as ReturnType<typeof createClient>);
 
     await syncToCloud();
 
@@ -241,7 +241,7 @@ describe('syncToCloud deletes cleared history from Supabase', () => {
     mockStorage.load.mockReturnValue(emptyLocalData); // history: []
 
     const supabase = buildSupabaseMock();
-    mockCreateClient.mockReturnValue(supabase as ReturnType<typeof createClient>);
+    mockCreateClient.mockReturnValue(supabase as unknown as ReturnType<typeof createClient>);
 
     await syncToCloud();
 

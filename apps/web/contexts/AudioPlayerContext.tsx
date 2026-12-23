@@ -23,6 +23,16 @@ import { getPersistedState, savePersistedState } from "@/lib/audioStorage";
 import { updateMediaSessionMetadata, updateMediaSessionPlaybackState } from "@/lib/mediaSession";
 import { useLyrics } from "@/hooks/useLyrics";
 
+// Sources that hand over a direct audio URL (e.g. Internet Archive) win over
+// the hi-fi API, which resolves a stream from a track id.
+async function resolveStreamUrl(
+  track: Track,
+  quality: string
+): Promise<string | null> {
+  if (track.streamUrl) return track.streamUrl;
+  return api.getStreamUrl(track.id, quality);
+}
+
 // State context — updates on every timeupdate (~4Hz during playback)
 const AudioPlayerStateContext = createContext<AudioPlayerContextValue | null>(null);
 // Actions context — stable after mount, never triggers re-renders on its own
@@ -155,8 +165,8 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     if (currentTrack) {
       const restoreAudioState = async () => {
         try {
-          const streamUrl = await api.getStreamUrl(
-            currentTrack.id,
+          const streamUrl = await resolveStreamUrl(
+            currentTrack,
             state.currentQuality
           );
           if (streamUrl && !cancelled && audioRef.current) {
@@ -261,7 +271,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     // If no real source is loaded yet, fetch it now
     if (!s.streamUrl && s.currentTrack) {
       try {
-        const streamUrl = await api.getStreamUrl(s.currentTrack.id, s.currentQuality);
+        const streamUrl = await resolveStreamUrl(s.currentTrack, s.currentQuality);
         if (streamUrl && audioRef.current) {
           audioRef.current.src = streamUrl;
           setState((prev) => ({ ...prev, streamUrl }));
@@ -368,7 +378,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
       // Fetch the stream URL and start playback asynchronously
       try {
-        const streamUrl = await api.getStreamUrl(track.id, stateRef.current.currentQuality);
+        const streamUrl = await resolveStreamUrl(track, stateRef.current.currentQuality);
         if (!streamUrl) {
           console.error("Failed to get stream URL for track:", track.id);
           return;
@@ -433,7 +443,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     try {
       const streamUrl =
         preloadCache.current.get(track.id) ||
-        (await api.getStreamUrl(track.id, s.currentQuality));
+        (await resolveStreamUrl(track, s.currentQuality));
 
       if (!streamUrl) {
         console.error("Failed to get stream URL for track:", track.id);

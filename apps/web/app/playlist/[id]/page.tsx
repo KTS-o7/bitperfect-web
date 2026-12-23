@@ -18,21 +18,25 @@ export default async function PlaylistPage({ params }: PlaylistPageProps) {
     const playlistId = decodeURIComponent(id);
 
     if (playlistId.startsWith("playlist-")) {
-        return <LocalPlaylistClient playlistId={playlistId} />;
+        // key forces a remount when the playlist id changes, so the client
+        // component can read the playlist once instead of syncing it in an effect.
+        return <LocalPlaylistClient key={playlistId} playlistId={playlistId} />;
     }
 
+    let playlistData: Awaited<ReturnType<typeof getPlaylistCached>> | null = null;
+
     try {
-        const playlistData = await getPlaylistCached(playlistId);
-
-        if (!playlistData) {
-            notFound();
-        }
-
-        return <PlaylistClient playlistData={playlistData} />;
+        playlistData = await getPlaylistCached(playlistId);
     } catch (error) {
         console.error("Failed to load playlist:", error);
         notFound();
     }
+
+    if (!playlistData) {
+        notFound();
+    }
+
+    return <PlaylistClient playlistData={playlistData} />;
 }
 
 export async function generateMetadata({

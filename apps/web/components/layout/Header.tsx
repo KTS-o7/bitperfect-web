@@ -58,6 +58,8 @@ export function Header({ children, showBack = false }: HeaderProps) {
                         <nav className="hidden lg:flex items-center gap-8">
                             {[
                                 { label: "Search", path: "/" },
+                                { label: "Archive", path: "/archive" },
+                                { label: "Sites", path: "/sites" },
                                 { label: "Library", path: "/library" },
                                 { label: "Settings", path: "/settings" },
                             ].map((item) => (

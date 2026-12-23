@@ -24,7 +24,7 @@ export function LoginForm() {
         : await login(email, password);
 
       if (authError) {
-        setError(authError.message);
+        setError(authError);
       }
     } finally {
       setIsLoading(false);

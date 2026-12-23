@@ -16,18 +16,24 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
   const { id } = await params;
   const albumId = parseInt(id);
 
+  let albumData: Awaited<ReturnType<typeof getAlbumCached>> | null = null;
+
   try {
-    const { album, tracks } = await getAlbumCached(albumId);
-
-    if (!album) {
-      notFound();
-    }
-
-    return <AlbumClient album={album} tracks={tracks} />;
+    albumData = await getAlbumCached(albumId);
   } catch (error) {
     console.error("Failed to load album:", error);
     notFound();
   }
+
+  if (!albumData) {
+    notFound();
+  }
+
+  if (!albumData.album) {
+    notFound();
+  }
+
+  return <AlbumClient album={albumData.album} tracks={albumData.tracks} />;
 }
 
 export async function generateMetadata({

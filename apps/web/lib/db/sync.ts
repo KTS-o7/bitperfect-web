@@ -1,5 +1,6 @@
 // apps/web/lib/db/sync.ts
 import { createClient } from '@/lib/supabase/client';
+import { CLOUD_NOT_CONFIGURED_MESSAGE } from '@/lib/cloud/config';
 import { storage, UserData, Playlist, PlaylistTrack } from '@/lib/storage';
 import { Track, Album } from "@bitperfect/shared/api";
 
@@ -45,7 +46,12 @@ interface DbHistoryEntry {
 }
 
 export async function syncFromCloud(): Promise<SyncResult> {
-  const supabase = createClient();
+  let supabase;
+  try {
+    supabase = createClient();
+  } catch {
+    return { success: false, message: CLOUD_NOT_CONFIGURED_MESSAGE };
+  }
   
   try {
     const { data: { user } } = await supabase.auth.getUser();
@@ -131,7 +137,12 @@ function isValidUUID(id: string): boolean {
 }
 
 export async function syncToCloud(): Promise<SyncResult> {
-  const supabase = createClient();
+  let supabase;
+  try {
+    supabase = createClient();
+  } catch {
+    return { success: false, message: CLOUD_NOT_CONFIGURED_MESSAGE };
+  }
   
   try {
     const { data: { user } } = await supabase.auth.getUser();

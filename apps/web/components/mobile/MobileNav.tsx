@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Search, Library, Settings } from "lucide-react";
+import { Home, Search, Library, Settings, Disc, Globe } from "lucide-react";
 import { ComponentType } from "react";
 
 interface Tab {
@@ -14,6 +14,8 @@ interface Tab {
 
 const tabs: Tab[] = [
   { id: "search", label: "SEARCH", icon: Search, href: "/" },
+  { id: "archive", label: "ARCHIVE", icon: Disc, href: "/archive" },
+  { id: "sites", label: "SITES", icon: Globe, href: "/sites" },
   { id: "library", label: "LIBRARY", icon: Library, href: "/library" },
   { id: "settings", label: "SETTINGS", icon: Settings, href: "/settings" },
 ];

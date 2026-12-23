@@ -26,6 +26,12 @@ export interface Track {
   id: number;
   title: string;
   duration: number;
+  /** Which provider this track came from (e.g. "archive"). Absent = the hi-fi API. */
+  source?: string;
+  /** Provider-native id, when the provider uses its own id space. */
+  sourceTrackId?: string;
+  /** Direct audio URL, when the provider hands one over up front. */
+  streamUrl?: string;
   trackNumber?: number;
   volumeNumber?: number;
   version?: string;

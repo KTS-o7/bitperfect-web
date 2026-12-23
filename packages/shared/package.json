@@ -8,7 +8,8 @@
     ".": "./index.ts",
     "./api": "./api/index.ts",
     "./api/types": "./api/types.ts",
-    "./utils": "./utils/index.ts"
+    "./utils": "./utils/index.ts",
+    "./sources": "./sources/index.ts"
   },
   "dependencies": {
     "axios": "^1.13.2"

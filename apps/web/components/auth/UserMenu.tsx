@@ -6,9 +6,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useSync } from '@/hooks/useSync';
 
 export function UserMenu() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, isCloudEnabled, logout } = useAuth();
   const { isSyncing, lastSync, triggerSync } = useSync();
   const [isOpen, setIsOpen] = useState(false);
+
+  // No cloud provider configured: there is nothing to sign in to.
+  if (!isCloudEnabled) {
+    return null;
+  }
 
   if (!isAuthenticated) {
     return (

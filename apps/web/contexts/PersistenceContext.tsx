@@ -43,11 +43,15 @@ export function PersistenceProvider({ children }: { children: React.ReactNode })
     const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
     const latestDataRef = useRef(data);
 
-    // Load from storage on mount
+    // Load from storage on mount.
+    // This has to happen after hydration: reading localStorage during the
+    // first render would not match the server-rendered markup.
+    /* eslint-disable react-hooks/set-state-in-effect */
     useEffect(() => {
         setData(storage.load());
         setIsLoaded(true);
     }, []);
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     // Always-current data ref — updated synchronously on every render
     useEffect(() => {
