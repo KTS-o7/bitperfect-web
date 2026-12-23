@@ -49,11 +49,11 @@ export default function SitesPage() {
         <div className="max-w-6xl mx-auto px-6 py-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
                 Directory
               </p>
-              <h1 className="mt-2 text-3xl font-medium">Sites</h1>
-              <p className="mt-2 text-xs text-foreground/50">
+              <h1 className="mt-2 text-3xl font-bold tracking-tight">Sites</h1>
+              <p className="mt-2 text-sm text-muted-foreground">
                 {sites.length} lossless, OST, radio and audio-tool links in one place.
               </p>
             </div>
@@ -68,7 +68,7 @@ export default function SitesPage() {
                   resetPaging();
                 }}
                 placeholder="FLAC, Soulseek, OST, radio..."
-                className="w-full border border-foreground/15 bg-foreground/[0.02] py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:border-foreground/40"
+                className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
               />
             </div>
           </div>
@@ -81,10 +81,10 @@ export default function SitesPage() {
                   setCategory(cat);
                   resetPaging();
                 }}
-                className={`border px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.15em] transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   category === cat
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-foreground/15 text-foreground/50 hover:border-foreground/40 hover:text-foreground"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
                 }`}
               >
                 {cat}
@@ -97,7 +97,7 @@ export default function SitesPage() {
             ))}
           </div>
 
-          <p className="mt-4 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+          <p className="mt-4 text-xs text-muted-foreground">
             Showing {filtered.length} of {sites.length}
           </p>
 
@@ -108,34 +108,33 @@ export default function SitesPage() {
                 href={site.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group flex flex-col border border-foreground/10 bg-foreground/[0.02] p-4 transition-colors hover:border-foreground/35"
+                className="group flex flex-col rounded-lg bg-foreground/[0.03] p-4 transition-colors hover:bg-foreground/[0.07]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate text-sm font-medium">{site.name}</h2>
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-foreground/40">
+                    <h2 className="truncate text-sm font-semibold">{site.name}</h2>
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
                       {site.host}
                     </p>
                   </div>
-                  <ExternalLink className="h-4 w-4 shrink-0 text-foreground/30 transition-colors group-hover:text-foreground" />
+                  <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
                 </div>
 
-                <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-foreground/55">
+                <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                   {site.description}
                 </p>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="border border-foreground/10 px-1.5 py-0.5 text-[10px] text-foreground/45">
-                    {site.sub}
-                  </span>
-                  {site.tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-foreground/10 px-1.5 py-0.5 text-[10px] text-foreground/45"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {Array.from(new Set([site.sub, ...site.tags.slice(0, 2)])).map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-foreground/[0.07] px-2 py-0.5 text-[10px] text-muted-foreground"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
                 </div>
               </a>
             ))}
@@ -153,12 +152,12 @@ export default function SitesPage() {
           )}
 
           {filtered.length === 0 && (
-            <p className="py-16 text-center text-xs text-foreground/40">
+            <p className="py-16 text-center text-sm text-muted-foreground">
               Nothing matches that search.
             </p>
           )}
 
-          <p className="mt-10 border-t border-foreground/10 pt-6 text-[10px] font-mono uppercase tracking-[0.15em] text-foreground/30">
+          <p className="mt-10 border-t border-foreground/8 pt-6 text-xs leading-relaxed text-muted-foreground/70">
             Directory links are provided as-is. Some require an account, some are
             unofficial. Check the terms of each site before you use it.
           </p>

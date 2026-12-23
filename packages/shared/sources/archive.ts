@@ -95,6 +95,36 @@ export async function getArchiveTracks(
     }));
 }
 
+/** Most downloaded FLAC items — used for the home shelves. */
+export async function getArchiveHighlights(
+  options: { limit?: number; signal?: AbortSignal } = {}
+): Promise<SourceItem[]> {
+  const { limit = 10, signal } = options;
+
+  const params = new URLSearchParams();
+  params.set("q", "mediatype:audio AND format:FLAC");
+  params.append("fl[]", "identifier");
+  params.append("fl[]", "title");
+  params.append("fl[]", "creator");
+  params.append("fl[]", "year");
+  params.append("fl[]", "downloads");
+  params.set("rows", String(limit));
+  params.set("page", "1");
+  params.set("output", "json");
+  params.append("sort[]", "downloads desc");
+
+  const data = await getJson(`${ADVANCED_SEARCH}?${params.toString()}`, signal);
+  const docs: any[] = data?.response?.docs ?? [];
+
+  return docs.map((doc) => ({
+    id: doc.identifier,
+    title: doc.title ?? doc.identifier,
+    artist: Array.isArray(doc.creator) ? doc.creator[0] : doc.creator,
+    coverUrl: `https://archive.org/services/img/${doc.identifier}`,
+    meta: { year: doc.year ?? "", downloads: doc.downloads ?? 0 },
+  }));
+}
+
 export const archiveSource: MusicSource = {
   id: "archive",
   name: "Internet Archive",

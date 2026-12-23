@@ -634,3 +634,37 @@ docs/
 
 ## Version History
 - **v1.0** - 2026-02-02 - Initial brutalist design system for SIDE A music search
+
+---
+
+## Premium redesign (2026-12-23)
+
+The brutalist system above has been replaced by a dark-first, Spotify-like
+interface. The tokens in `apps/web/app/globals.css` are the source of truth.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--background` | `#0a0a0b` dark / `#fafafa` light | page background |
+| `--foreground` | `#f4f4f6` / `#111113` | primary text |
+| `--muted-foreground` | `#9a9aa6` / `#6b6b76` | secondary text |
+| `--card` | `#131316` / `#ffffff` | raised surfaces |
+| `--border` | `rgba(255,255,255,.09)` / `rgba(17,17,19,.10)` | hairline borders |
+| `--brand` | `#ff6b35` | accent: play buttons, progress, active states |
+| `--radius-*` | `0.375rem` → `2rem` | soft, rounded surfaces |
+
+### Rules
+
+- Sans (Geist) for everything; mono only for small metadata badges.
+- No hard-coded colours: use `bg-foreground/5`, `text-muted-foreground`,
+  `border-foreground/8` and the tokens above.
+- Artwork always goes through `MediaCard` (`components/media/MediaCard.tsx`)
+  so covers, hover play and metadata stay in one place.
+- Layout: fixed sidebar on desktop, bottom tab bar on mobile, player bar
+  pinned to the bottom on both.
+
+### Drift checks
+
+`npx plumber check` ([React Plumber](https://react-plumber.com)) reports
+styling values that are not on these tokens. It is not wired into CI yet.

@@ -5,4 +5,5 @@ export {
   archiveSource,
   searchArchive,
   getArchiveTracks,
+  getArchiveHighlights,
 } from "./archive";

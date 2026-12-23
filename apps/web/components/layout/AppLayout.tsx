@@ -6,6 +6,7 @@ import { MiniPlayer } from "@/components/mobile/MiniPlayer";
 import { InstallPrompt } from "@/components/mobile/InstallPrompt";
 import { MobileNav } from "@/components/mobile/MobileNav";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { useQueue } from "@/contexts/AudioPlayerContext";
 import { useIsHydrated } from "@/hooks/useIsHydrated";
 
@@ -43,33 +44,31 @@ export default function AppLayout({ children }: AppLayoutProps) {
   const showMiniPlayer = hasHydrated && !!currentTrack;
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-300">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <Sidebar />
       <OfflineIndicator />
-      {/* Main Content
-          Mobile: paddingBottom accounts for MobileNav (64px) + optional MiniPlayer (64px)
-          Desktop (lg+): lg:pb-24 handles AudioPlayer clearance; inline style reset to 0 */}
-      <main
-        className="min-h-screen lg:!pb-24"
-        style={{
-          paddingBottom: showMiniPlayer
-            ? "calc(64px + 64px + env(safe-area-inset-bottom))"
-            : "calc(64px + env(safe-area-inset-bottom))",
-        }}
-      >
-        {children}
-      </main>
+
+      <div className="lg:pl-60">
+        <main
+          className="min-h-screen pb-32 lg:pb-28"
+          style={{
+            paddingBottom: showMiniPlayer
+              ? "calc(8rem + env(safe-area-inset-bottom))"
+              : "calc(2rem + env(safe-area-inset-bottom))",
+          }}
+        >
+          {children}
+        </main>
+      </div>
 
       {/* Desktop Audio Player - hidden on mobile */}
       <div className="hidden lg:block">
         <AudioPlayer />
       </div>
 
-      {/* Mobile Mini Player - positioned above Mobile Nav */}
+      {/* Mobile Mini Player - positioned above the bottom nav */}
       {showMiniPlayer && (
-        <div
-          className="fixed left-0 right-0 z-40 lg:hidden transition-all duration-300"
-          style={{ bottom: "calc(64px + env(safe-area-inset-bottom))" }}
-        >
+        <div className="fixed inset-x-0 bottom-16 z-40 lg:hidden">
           <MiniPlayer onExpand={handleExpandPlayer} />
         </div>
       )}

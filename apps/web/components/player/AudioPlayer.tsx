@@ -164,16 +164,16 @@ export function AudioPlayer() {
   const coverUrl = getCoverUrlFn();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-foreground/20 z-50">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-foreground/8 bg-background/90 backdrop-blur-xl lg:left-60">
       <div
         ref={progressBarRef}
-        className="h-5 bg-background cursor-pointer px-4 flex items-center"
+        className="flex h-3 cursor-pointer items-center bg-background px-4"
         onClick={handleProgressClick}
       >
-        <div className="relative h-3 w-full bg-foreground/15">
+        <div className="relative h-1 w-full overflow-hidden rounded-full bg-foreground/15">
           <div
             ref={progressFillRef}
-            className="absolute inset-y-0 left-0 bg-foreground pointer-events-none"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-brand"
             style={{ width: "0%" }}
           />
         </div>
@@ -183,7 +183,7 @@ export function AudioPlayer() {
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-4 flex-1 min-w-0">
             {coverUrl && (
-              <div className="relative w-12 h-12 flex-shrink-0 overflow-hidden bg-foreground/5">
+              <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-foreground/5 shadow-md">
                 <Image
                   src={coverUrl}
                   alt={getTrackTitle(currentTrack)}
@@ -249,7 +249,7 @@ export function AudioPlayer() {
 
               <button
                 onClick={togglePlayPause}
-                className="flex-shrink-0 w-9 h-9 bg-foreground hover:bg-foreground/90 transition-colors flex items-center justify-center"
+                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
                 aria-label={isPlaying ? "Pause" : "Play"}
               >
                 {isPlaying ? (
@@ -337,7 +337,7 @@ export function AudioPlayer() {
               >
                 <ListMusic className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors" />
                 {queue.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 px-1 bg-foreground text-background text-[8px] font-bold flex items-center justify-center min-w-[14px] h-[14px]">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-brand px-1 text-[8px] font-bold text-background">
                     {queue.length > 9 ? "9+" : queue.length}
                   </span>
                 )}
@@ -364,7 +364,7 @@ export function AudioPlayer() {
                     <button
                       key={i}
                       onClick={() => setVolume((i + 1) / 10)}
-                      className={`flex-1 h-2 transition-colors ${i < volumeLevel ? "bg-foreground" : "bg-foreground/20 hover:bg-foreground/40"
+                      className={`flex-1 h-1.5 rounded-full transition-colors ${i < volumeLevel ? "bg-foreground" : "bg-foreground/20 hover:bg-foreground/40"
                         }`}
                       style={{ minWidth: "2px" }}
                       aria-label={`Set volume to ${(i + 1) * 10}%`}
