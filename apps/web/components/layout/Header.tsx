@@ -21,9 +21,9 @@ export function Header({ children, showBack = false }: HeaderProps) {
         {showBack ? (
           <button
             onClick={() => router.back()}
-            className="group flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+            className="group flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground"
           >
-            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-0.5" />
             <span className="hidden sm:inline">Back</span>
           </button>
         ) : (

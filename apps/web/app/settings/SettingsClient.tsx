@@ -22,7 +22,7 @@ function AccountSection() {
           </p>
           <a
             href="/login"
-            className="inline-block px-4 py-2 bg-foreground text-background hover:bg-foreground/90 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="inline-block px-4 py-2 bg-foreground text-background hover:bg-foreground/90 transition-colors duration-200 text-xs font-mono uppercase tracking-[0.2em]"
           >
             Login or Sign Up
           </a>
@@ -43,7 +43,7 @@ function AccountSection() {
               className="h-12 w-12 rounded-full"
             />
           ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background text-lg font-mono uppercase">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-background text-lg font-semibold">
               {user?.email?.[0].toUpperCase() || 'U'}
             </div>
           )}
@@ -57,13 +57,13 @@ function AccountSection() {
           <button
             onClick={triggerSync}
             disabled={isSyncing}
-            className="px-4 py-2 bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="px-4 py-2 bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50 transition-colors duration-200 text-xs font-mono uppercase tracking-[0.2em]"
           >
             {isSyncing ? 'Syncing...' : 'Sync Now'}
           </button>
           <button
             onClick={logout}
-            className="px-4 py-2 border border-foreground/20 hover:bg-foreground/5 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="px-4 py-2 border border-foreground/20 hover:bg-foreground/5 transition-colors duration-200 text-xs font-mono uppercase tracking-[0.2em]"
           >
             Logout
           </button>
@@ -119,7 +119,7 @@ export function SettingsClient() {
                                         <button
                                             key={q}
                                             onClick={() => updateSettings({ quality: q })}
-                                            className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest transition-all ${settings.quality === q
+                                            className={`px-4 py-2 text-xs font-mono uppercase tracking-wide transition-all duration-200 ${settings.quality === q
                                                 ? "bg-foreground text-background"
                                                 : "text-foreground/40 hover:text-foreground/70"
                                                 }`}
@@ -161,19 +161,19 @@ export function SettingsClient() {
                                  <div className="flex flex-col gap-3">
                                     {confirmClear ? (
                                         <div className="flex flex-wrap items-center gap-3">
-                                            <span className="text-[10px] font-mono uppercase tracking-widest text-red-500">
+                                            <span className="text-xs font-mono uppercase tracking-wide text-red-500">
                                                 This cannot be undone. Are you sure?
                                             </span>
                                             <div className="flex gap-2">
                                                 <button
                                                     onClick={handleClearAll}
-                                                    className="px-4 py-2 bg-red-500 text-white text-[10px] font-mono uppercase tracking-widest hover:bg-red-600 transition-colors"
+                                                    className="px-4 py-2 bg-red-500 text-white text-xs font-mono uppercase tracking-wide hover:bg-red-600 transition-colors duration-200"
                                                 >
                                                     Yes, clear everything
                                                 </button>
                                                 <button
                                                     onClick={() => setConfirmClear(false)}
-                                                    className="px-4 py-2 border border-foreground/20 text-[10px] font-mono uppercase tracking-widest hover:bg-foreground/5 transition-colors"
+                                                    className="px-4 py-2 border border-foreground/20 text-xs font-mono uppercase tracking-wide hover:bg-foreground/5 transition-colors duration-200"
                                                 >
                                                     Cancel
                                                 </button>
@@ -182,7 +182,7 @@ export function SettingsClient() {
                                     ) : (
                                         <button
                                             onClick={() => setConfirmClear(true)}
-                                            className="flex items-center justify-center gap-2 px-6 py-3 border border-red-500/50 text-red-500 hover:bg-red-500 hover:text-white transition-all text-[10px] font-mono uppercase tracking-widest self-start"
+                                            className="flex items-center justify-center gap-2 px-6 py-3 border border-red-500/50 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-200 text-xs font-mono uppercase tracking-wide self-start"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
                                             Clear Everything
@@ -195,7 +195,7 @@ export function SettingsClient() {
                 </div>
 
                 <div className="mt-20 pt-8 border-t border-foreground/10 text-center">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-foreground/20">
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/20">
                         BITPERFECT • Version 1.0.0
                     </p>
                 </div>

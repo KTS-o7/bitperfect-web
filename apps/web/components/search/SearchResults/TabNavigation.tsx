@@ -37,7 +37,7 @@ export function TabNavigation({ tabs, activeTab, onTabChange, onPrefetch }: TabN
               relative flex-shrink-0
               whitespace-nowrap rounded-full px-4 py-2
               text-sm font-medium
-              transition-colors outline-none
+              transition-colors duration-200 outline-none
               ${activeTab === tab.id
                 ? "bg-foreground/10 text-foreground"
                 : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"

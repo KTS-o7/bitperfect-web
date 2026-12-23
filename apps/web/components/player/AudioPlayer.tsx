@@ -209,7 +209,7 @@ export function AudioPlayer() {
                   />
                 )}
               </div>
-              <div className=" text-[10px] text-foreground/40 truncate tracking-tight">
+              <div className=" text-xs text-foreground/40 truncate tracking-tight">
                 {getTrackArtists(currentTrack)}
               </div>
             </div>
@@ -219,18 +219,18 @@ export function AudioPlayer() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => toggleLikeTrack(currentTrack)}
-                className="w-7 h-7 flex items-center justify-center transition-transform active:scale-95 group/heart"
+                className="w-7 h-7 flex items-center justify-center transition-transform duration-200 active:scale-95 group/heart"
                 aria-label={liked ? "Remove from Favorites" : "Add to Favorites"}
               >
                 <Heart
-                  className={`w-3.5 h-3.5 transition-all ${liked ? "fill-red-500 text-red-500 scale-110" : "text-foreground/40 hover:text-foreground/70"
+                  className={`w-3.5 h-3.5 transition-all duration-200 ${liked ? "fill-red-500 text-red-500 scale-110" : "text-foreground/40 hover:text-foreground/70"
                     }`}
                 />
               </button>
 
               <button
                 onClick={toggleShuffle}
-                className={`w-7 h-7 flex items-center justify-center transition-colors ${shuffleActive
+                className={`w-7 h-7 flex items-center justify-center transition-colors duration-200 ${shuffleActive
                   ? "text-foreground bg-foreground/10"
                   : "text-foreground/40 hover:text-foreground/70"
                   }`}
@@ -241,7 +241,7 @@ export function AudioPlayer() {
 
               <button
                 onClick={playPrev}
-                className="w-7 h-7 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors"
+                className="w-7 h-7 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors duration-200"
                 aria-label="Previous"
               >
                 <SkipBack className="w-4 h-4 fill-current" />
@@ -249,7 +249,7 @@ export function AudioPlayer() {
 
               <button
                 onClick={togglePlayPause}
-                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-200 hover:scale-105"
                 aria-label={isPlaying ? "Pause" : "Play"}
               >
                 {isPlaying ? (
@@ -261,7 +261,7 @@ export function AudioPlayer() {
 
               <button
                 onClick={playNext}
-                className="w-7 h-7 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors"
+                className="w-7 h-7 flex items-center justify-center text-foreground/60 hover:text-foreground transition-colors duration-200"
                 aria-label="Next"
               >
                 <SkipForward className="w-4 h-4 fill-current" />
@@ -269,7 +269,7 @@ export function AudioPlayer() {
 
               <button
                 onClick={toggleRepeat}
-                className={`w-7 h-7 flex items-center justify-center transition-colors ${repeatMode !== "off"
+                className={`w-7 h-7 flex items-center justify-center transition-colors duration-200 ${repeatMode !== "off"
                   ? "text-foreground bg-foreground/10"
                   : "text-foreground/40 hover:text-foreground/70"
                   }`}
@@ -294,35 +294,35 @@ export function AudioPlayer() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsFullscreenOpen(true)}
-                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors"
+                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors duration-200"
                 aria-label="Fullscreen Player"
                 title="Open Fullscreen Player"
               >
-                <Maximize2 className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors" />
+                <Maximize2 className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors duration-200" />
               </button>
 
               <button
                 onClick={() => currentTrack && downloadTrack(currentTrack)}
                 disabled={isCurrentDownloading}
-                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors"
+                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors duration-200"
                 aria-label="Download track"
                 title="Download track"
               >
                 {isCurrentDownloading ? (
                   <Loader2 className="w-3.5 h-3.5 text-foreground/50 animate-spin" />
                 ) : (
-                  <Download className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors" />
+                  <Download className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors duration-200" />
                 )}
               </button>
 
               {hasLyrics && (
                 <button
                   onClick={() => setIsLyricsOpen(true)}
-                  className="relative w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors"
+                  className="relative w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors duration-200"
                   aria-label="View Lyrics"
                   title="View Lyrics"
                 >
-                  <Music2 className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors" />
+                  <Music2 className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors duration-200" />
                   {lyrics && (
                     <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-foreground" />
                   )}
@@ -331,13 +331,13 @@ export function AudioPlayer() {
 
               <button
                 onClick={() => setIsQueueOpen(true)}
-                className="relative w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors"
+                className="relative w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors duration-200"
                 aria-label="View Queue"
                 title="View Queue"
               >
-                <ListMusic className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors" />
+                <ListMusic className="w-3.5 h-3.5 text-foreground/50 hover:text-foreground transition-colors duration-200" />
                 {queue.length > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-brand px-1 text-[8px] font-bold text-background">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-brand px-1 text-xs font-bold text-background">
                     {queue.length > 9 ? "9+" : queue.length}
                   </span>
                 )}
@@ -347,7 +347,7 @@ export function AudioPlayer() {
             <div className="hidden md:flex items-center gap-3">
               <button
                 onClick={toggleMute}
-                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors"
+                className="w-7 h-7 flex items-center justify-center hover:bg-foreground/10 transition-colors duration-200"
                 aria-label={isMuted ? "Unmute" : "Mute"}
               >
                 {isMuted ? (
@@ -364,7 +364,7 @@ export function AudioPlayer() {
                     <button
                       key={i}
                       onClick={() => setVolume((i + 1) / 10)}
-                      className={`flex-1 h-1.5 rounded-full transition-colors ${i < volumeLevel ? "bg-foreground" : "bg-foreground/20 hover:bg-foreground/40"
+                      className={`flex-1 h-1.5 rounded-full transition-colors duration-200 ${i < volumeLevel ? "bg-foreground" : "bg-foreground/20 hover:bg-foreground/40"
                         }`}
                       style={{ minWidth: "2px" }}
                       aria-label={`Set volume to ${(i + 1) * 10}%`}

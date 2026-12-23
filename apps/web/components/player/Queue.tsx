@@ -89,7 +89,7 @@ function SortableQueueItem({
 
       <div
         onClick={onPlay}
-        className="relative w-10 h-10 shrink-0 bg-foreground/5 border border-foreground/10 overflow-hidden cursor-pointer"
+        className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-foreground/5 cursor-pointer"
       >
         {coverUrl ? (
           <Image
@@ -119,7 +119,7 @@ function SortableQueueItem({
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-foreground/40 tabular-nums">
+      <div className="text-xs font-mono text-foreground/40 tabular-nums">
         {formatTime(track.duration || 0)}
       </div>
 
@@ -214,7 +214,7 @@ export function Queue({ isOpen, onClose }: QueueProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[90] bg-black/50"
+            className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm"
             onClick={onClose}
           />
 
@@ -230,7 +230,7 @@ export function Queue({ isOpen, onClose }: QueueProps) {
             <div className="border-b border-foreground/10 px-6 py-4 flex-shrink-0">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                  <div className="text-xs font-mono uppercase tracking-wide text-foreground/40">
                     Queue
                   </div>
                   <div className="text-xs font-mono text-foreground/50 mt-1">
@@ -249,7 +249,7 @@ export function Queue({ isOpen, onClose }: QueueProps) {
                   {displayQueue.length > 0 && (
                     <button
                       onClick={clearQueue}
-                      className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest border border-foreground/20 text-foreground/60 hover:text-foreground hover:border-foreground transition-colors duration-200"
+                      className="px-3 py-1.5 text-xs font-mono uppercase tracking-wide border border-foreground/20 text-foreground/60 hover:text-foreground hover:border-foreground transition-colors duration-200"
                     >
                       Clear
                     </button>
@@ -268,7 +268,7 @@ export function Queue({ isOpen, onClose }: QueueProps) {
             {/* Reorder hint */}
             {displayQueue.length > 1 && (
               <div className="px-6 py-2 border-b border-foreground/10 flex-shrink-0">
-                <span className="text-[9px] font-mono uppercase tracking-widest text-foreground/30">
+                <span className="text-xs font-mono uppercase tracking-wide text-foreground/30">
                   Drag to reorder
                 </span>
               </div>
@@ -279,10 +279,10 @@ export function Queue({ isOpen, onClose }: QueueProps) {
               {queue.length === 0 ? (                <div className="flex items-center justify-center h-full">
                   <div className="text-center border border-foreground/10 px-12 py-16">
                     <Music2 className="w-10 h-10 text-foreground/20 mx-auto mb-6" />
-                    <h3 className="text-sm font-mono uppercase tracking-widest text-foreground/90 mb-2">
+                    <h3 className="text-sm font-mono uppercase tracking-wide text-foreground/90 mb-2">
                       No Tracks
                     </h3>
-                    <p className="text-[11px] font-mono uppercase tracking-wider text-foreground/40">
+                    <p className="text-xs font-mono uppercase tracking-wider text-foreground/40">
                       Add tracks to start playing
                     </p>
                   </div>

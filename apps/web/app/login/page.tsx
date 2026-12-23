@@ -27,7 +27,7 @@ export default function LoginPage() {
               <div className="w-3 h-[2px] bg-[#9AC0FF]" />
               <div className="w-3 h-[2px] bg-[#7FEDD0]" />
             </div>
-            <h1 className="text-base font-mono uppercase tracking-widest text-foreground leading-tight">
+            <h1 className="text-base font-mono uppercase tracking-wide text-foreground leading-tight">
               BITPERFECT
             </h1>
           </Link>
@@ -37,10 +37,10 @@ export default function LoginPage() {
       <div className="flex min-h-[calc(100vh-65px)] items-center justify-center px-4">
         <div className="w-full max-w-md space-y-8">
           <div className="text-center space-y-2">
-            <h1 className="text-2xl font-mono uppercase tracking-widest text-foreground">
+            <h1 className="text-2xl font-mono uppercase tracking-wide text-foreground">
               Login
             </h1>
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-foreground/40">
               Sync your playlists across devices
             </p>
           </div>
@@ -53,7 +53,7 @@ export default function LoginPage() {
                 <p className="text-sm text-foreground/70">
                   Cloud sign-in is not configured for this build.
                 </p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-foreground/40">
                   Your library, playlists and history still work — they stay on this device.
                 </p>
               </div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
           <div className="text-center">
             <Link 
               href="/" 
-              className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40 hover:text-foreground/70 transition-colors"
+              className="text-xs font-mono uppercase tracking-[0.2em] text-foreground/40 hover:text-foreground/70 transition-colors duration-200"
             >
               ← Continue as guest
             </Link>

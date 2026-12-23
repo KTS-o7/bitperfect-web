@@ -62,7 +62,7 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
 
                         <form onSubmit={handleSubmit} className="p-4 space-y-4">
                             <div>
-                                <label className="block text-[10px] font-mono uppercase tracking-widest 
+                                <label className="block text-xs font-mono uppercase tracking-wide 
                                                   text-foreground/40 mb-2">
                                     Name
                                 </label>
@@ -78,7 +78,7 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                             </div>
 
                             <div>
-                                <label className="block text-[10px] font-mono uppercase tracking-widest 
+                                <label className="block text-xs font-mono uppercase tracking-wide 
                                                   text-foreground/40 mb-2">
                                     Description (optional)
                                 </label>
@@ -97,8 +97,8 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                                     type="button"
                                     onClick={onClose}
                                     className="flex-1 px-4 py-2 border border-foreground/20 
-                                               hover:border-foreground/40 text-[10px] 
-                                               font-mono uppercase tracking-widest"
+                                               hover:border-foreground/40 text-xs 
+                                               font-mono uppercase tracking-wide"
                                 >
                                     Cancel
                                 </button>
@@ -106,8 +106,8 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                                     type="submit"
                                     disabled={!name.trim()}
                                     className="flex-1 px-4 py-2 border border-foreground 
-                                               hover:bg-foreground/10 disabled:opacity-50 text-[10px] 
-                                               font-mono uppercase tracking-widest"
+                                               hover:bg-foreground/10 disabled:opacity-50 text-xs 
+                                               font-mono uppercase tracking-wide"
                                 >
                                     Create
                                 </button>
@@ -127,7 +127,7 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
 
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
-                                    <label className="block text-[10px] font-mono uppercase tracking-widest 
+                                    <label className="block text-xs font-mono uppercase tracking-wide 
                                                       text-foreground/40 mb-2">
                                         Name
                                     </label>
@@ -143,7 +143,7 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-mono uppercase tracking-widest 
+                                    <label className="block text-xs font-mono uppercase tracking-wide 
                                                       text-foreground/40 mb-2">
                                         Description (optional)
                                     </label>
@@ -162,8 +162,8 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                                         type="button"
                                         onClick={onClose}
                                         className="flex-1 px-4 py-2 border border-foreground/20 
-                                                   hover:border-foreground/40 text-[10px] 
-                                                   font-mono uppercase tracking-widest"
+                                                   hover:border-foreground/40 text-xs 
+                                                   font-mono uppercase tracking-wide"
                                     >
                                         Cancel
                                     </button>
@@ -171,8 +171,8 @@ export function CreatePlaylistModal({ isOpen, onClose }: CreatePlaylistModalProp
                                         type="submit"
                                         disabled={!name.trim()}
                                         className="flex-1 px-4 py-2 border border-foreground 
-                                                   hover:bg-foreground/10 disabled:opacity-50 text-[10px] 
-                                                   font-mono uppercase tracking-widest"
+                                                   hover:bg-foreground/10 disabled:opacity-50 text-xs 
+                                                   font-mono uppercase tracking-wide"
                                     >
                                         Create
                                     </button>

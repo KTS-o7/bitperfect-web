@@ -82,12 +82,12 @@ export default function SharedPlaylistPage() {
                     <Header showBack />
                     <div className="max-w-6xl mx-auto px-6 py-8 text-center">
                         <h1 className="text-2xl font-medium mb-4">Invalid Playlist Link</h1>
-                        <p className="text-foreground/50 mb-6 text-[10px] font-mono uppercase tracking-widest">
+                        <p className="text-foreground/50 mb-6 text-xs font-mono uppercase tracking-wide">
                             This playlist link appears to be invalid or expired.
                         </p>
                         <Link
                             href="/"
-                            className="px-6 py-2 border border-foreground hover:bg-foreground/10 text-[10px] font-mono uppercase tracking-widest"
+                            className="px-6 py-2 border border-foreground hover:bg-foreground/10 text-xs font-mono uppercase tracking-wide"
                         >
                             Go Home
                         </Link>
@@ -103,7 +103,7 @@ export default function SharedPlaylistPage() {
                 <div className="min-h-screen bg-background text-foreground">
                     <Header showBack />
                     <div className="max-w-6xl mx-auto px-6 py-8 text-center">
-                        <p className="text-foreground/40 text-[10px] font-mono uppercase tracking-widest">Loading...</p>
+                        <p className="text-foreground/40 text-xs font-mono uppercase tracking-wide">Loading...</p>
                     </div>
                 </div>
             </AppLayout>
@@ -122,28 +122,28 @@ export default function SharedPlaylistPage() {
                     </div>
 
                     <div className="flex-1">
-                        <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/40 mb-2">
+                        <p className="text-xs font-mono uppercase tracking-wide text-foreground/40 mb-2">
                             Shared Playlist
                         </p>
                         <h1 className="text-3xl font-medium mb-2">{playlist.name}</h1>
                         {playlist.description && (
                             <p className="text-sm text-foreground/60 mb-4">{playlist.description}</p>
                         )}
-                        <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                        <p className="text-xs font-mono uppercase tracking-wide text-foreground/40">
                             {playlist.tracks.length} tracks
                         </p>
 
                         <div className="flex gap-3 mt-6">
                             <button
                                 onClick={handlePlayAll}
-                                className="flex items-center gap-2 px-6 py-2 border border-foreground hover:bg-foreground/10 text-[10px] font-mono uppercase tracking-widest"
+                                className="flex items-center gap-2 px-6 py-2 border border-foreground hover:bg-foreground/10 text-xs font-mono uppercase tracking-wide"
                             >
                                 <Play className="w-4 h-4" />
                                 Play All
                             </button>
                             <button
                                 onClick={handleSaveToLibrary}
-                                className="flex items-center gap-2 px-4 py-2 border border-foreground/20 hover:border-foreground/40 text-[10px] font-mono uppercase tracking-widest"
+                                className="flex items-center gap-2 px-4 py-2 border border-foreground/20 hover:border-foreground/40 text-xs font-mono uppercase tracking-wide"
                             >
                                 <Plus className="w-4 h-4" />
                                 Save to Library
@@ -154,10 +154,10 @@ export default function SharedPlaylistPage() {
 
                 <div className="border border-foreground/10">
                     <div className="grid grid-cols-[40px_1fr_40px] lg:grid-cols-[50px_1fr_200px_80px] gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02]">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">#</span>
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">Title</span>
-                        <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40">Artists</span>
-                        <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">Time</span>
+                        <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">#</span>
+                        <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">Title</span>
+                        <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40">Artists</span>
+                        <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">Time</span>
                     </div>
 
                     {playlist.tracks.map((track, index) => (

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Local pre-commit design check (React Plumber).
+#
+# Enabled with:  git config core.hooksPath .githooks
+# The check is scoped to the files this commit touches and compares them with
+# the baseline in apps/web/.plumber/ledger.jsonl, so only NEW design drift
+# fails the commit.
+#
+# Exit codes from plumber: 0 = fine, 1 = new drift, 2 = the tool could not run.
+# A broken tool must never block work, so only exit 1 fails the commit.
+
+set -e
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root/apps/web" || exit 0
+
+if [ ! -f plumber.config.ts ]; then
+  exit 0
+fi
+
+# The dependency is pinned in package.json and bun.lock, so use the local copy.
+if [ ! -x "$repo_root/node_modules/.bin/plumber" ]; then
+  echo "plumber is not installed; skipping the design check." >&2
+  exit 0
+fi
+
+set +e
+"$repo_root/node_modules/.bin/plumber" check --changed --strict-ledger
+status=$?
+set -e
+
+if [ "$status" -eq 2 ]; then
+  echo "plumber could not run (exit 2); skipping the design check." >&2
+  exit 0
+fi
+
+exit "$status"

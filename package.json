@@ -13,9 +13,11 @@
     "typecheck": "turbo run typecheck",
     "dev:web": "turbo run dev --filter=@bitperfect/web",
     "build:web": "turbo run build --filter=@bitperfect/web",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run build"
+    "check": "bun run lint && bun run typecheck && bun run test && bun run build",
+    "design:check": "plumber check --changed --strict-ledger"
   },
   "devDependencies": {
+    "@unlocalhosted/react-plumber": "0.10.0",
     "turbo": "^2"
   },
   "packageManager": "bun@1.3.6"

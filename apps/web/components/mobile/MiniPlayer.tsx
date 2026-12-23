@@ -82,7 +82,7 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
         {/* Cover art */}
         <div
           onClick={onExpand}
-          className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-foreground/5 shadow-md cursor-pointer transition-transform active:scale-95"
+          className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-foreground/5 shadow-md cursor-pointer transition-transform duration-200 active:scale-95"
         >
           {coverUrl ? (
             <Image
@@ -124,11 +124,11 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
         {/* Like Button */}
         <button
           onClick={handleLike}
-          className="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform active:scale-95 group/heart"
+          className="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform duration-200 active:scale-95 group/heart"
           aria-label={liked ? "Remove from Favorites" : "Add to Favorites"}
         >
           <Heart
-            className={`w-4 h-4 transition-all ${liked ? "fill-red-500 text-red-500" : "text-foreground/30 group-hover/heart:text-foreground/50"
+            className={`w-4 h-4 transition-all duration-200 ${liked ? "fill-red-500 text-red-500" : "text-foreground/30 group-hover/heart:text-foreground/50"
               }`}
           />
         </button>
@@ -137,7 +137,7 @@ export function MiniPlayer({ onExpand }: MiniPlayerProps) {
         <button
           onClick={handlePlayPause}
           onTouchEnd={(e) => e.stopPropagation()}
-          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-background transition-transform active:scale-90"
+          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-background transition-transform duration-200 active:scale-90"
           aria-label={isPlaying ? "Pause" : "Play"}
         >
           {isPlaying ? (

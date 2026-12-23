@@ -39,6 +39,9 @@ next-env.d.ts
 # Turbo
 .turbo
 
+# React Plumber cache (the baseline ledger is tracked)
+.plumber/cache/
+
 # Expo
 .expo/
 ios/

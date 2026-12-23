@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-105"
+        className="rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-transform duration-200 hover:scale-105"
       >
         Go home
       </Link>

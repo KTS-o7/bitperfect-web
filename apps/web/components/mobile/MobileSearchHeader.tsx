@@ -96,7 +96,7 @@ export function MobileSearchHeader({
                   autoCapitalize="off"
                   spellCheck={false}
                   enterKeyHint="search"
-                  className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-4 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-foreground/25 disabled:opacity-50"
+                  className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-4 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 focus:border-foreground/25 disabled:opacity-50"
                 />
 
                 {/* Clear button */}
@@ -126,7 +126,7 @@ export function MobileSearchHeader({
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-background">
                   <AudioLines className="h-4 w-4" />
                 </span>
-                <h1 className="text-[15px] font-semibold tracking-tight text-foreground">
+                <h1 className="text-sm font-semibold tracking-tight text-foreground">
                   bitperfect
                 </h1>
               </div>

@@ -147,7 +147,7 @@ export function StatsForNerds({ isOpen, onClose }: StatsForNerdsProps) {
           <span className="font-bold text-lime-300">Stats for Nerds</span>
           <button
             onClick={onClose}
-            className="w-6 h-6 flex items-center justify-center hover:bg-lime-900/30 rounded transition-colors"
+            className="w-6 h-6 flex items-center justify-center hover:bg-lime-900/30 rounded transition-colors duration-200"
             aria-label="Close"
           >
             <X className="w-4 h-4 text-lime-400" />
@@ -168,7 +168,7 @@ export function StatsForNerds({ isOpen, onClose }: StatsForNerdsProps) {
         </div>
 
         {/* Footer hint */}
-        <div className="mt-4 pt-3 border-t border-lime-900/50 text-[10px] text-lime-600 text-center">
+        <div className="mt-4 pt-3 border-t border-lime-900/50 text-xs text-lime-600 text-center">
           Press ESC or &apos;i&apos; to close
         </div>
       </div>
@@ -190,7 +190,7 @@ function StatItem({ label, value, highlight }: StatItemProps) {
       <span className="text-lime-600 whitespace-nowrap">{label}:</span>
       <span
         className={`text-right break-all ${
-          highlight ? "text-walkman-orange font-bold" : "text-lime-400"
+          highlight ? "text-brand font-bold" : "text-lime-400"
         }`}
       >
         {value}

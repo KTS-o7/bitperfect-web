@@ -52,7 +52,7 @@ export function PlaylistQRCode({ playlist, tracks, isOpen, onClose }: PlaylistQR
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h3 className="text-sm font-medium">Share Playlist</h3>
-                        <p className="text-[10px] font-mono uppercase tracking-widest text-white/40 mt-1">
+                        <p className="text-xs font-mono uppercase tracking-wide text-white/40 mt-1">
                             Scan with phone camera
                         </p>
                     </div>
@@ -62,7 +62,7 @@ export function PlaylistQRCode({ playlist, tracks, isOpen, onClose }: PlaylistQR
                 </div>
 
                 {isLargePlaylist && (
-                    <div className="mb-4 p-3 border border-yellow-500/20 text-[10px] font-mono uppercase tracking-wider text-yellow-500/60">
+                    <div className="mb-4 p-3 border border-yellow-500/20 text-xs font-mono uppercase tracking-wider text-yellow-500/60">
                         Large playlist ({tracks.length} tracks). QR code may be dense.
                     </div>
                 )}
@@ -81,7 +81,7 @@ export function PlaylistQRCode({ playlist, tracks, isOpen, onClose }: PlaylistQR
 
                 <div className="text-center mb-6">
                     <h4 className="text-sm font-medium truncate">{playlist.name}</h4>
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-white/40">
+                    <p className="text-xs font-mono uppercase tracking-wide text-white/40">
                         {tracks.length} tracks
                     </p>
                 </div>
@@ -90,8 +90,8 @@ export function PlaylistQRCode({ playlist, tracks, isOpen, onClose }: PlaylistQR
                     <button
                         onClick={handleDownload}
                         className="flex-1 flex items-center justify-center gap-2 px-4 py-2 
-                                   border border-white/20 hover:border-white/40 text-[10px] 
-                                   font-mono uppercase tracking-widest"
+                                   border border-white/20 hover:border-white/40 text-xs 
+                                   font-mono uppercase tracking-wide"
                     >
                         <Download className="w-4 h-4" />
                         Save
@@ -103,8 +103,8 @@ export function PlaylistQRCode({ playlist, tracks, isOpen, onClose }: PlaylistQR
                             setTimeout(() => setShowCopied(false), 2000);
                         }}
                         className="flex-1 flex items-center justify-center gap-2 px-4 py-2 
-                                   border border-white hover:bg-white/10 text-[10px] 
-                                   font-mono uppercase tracking-widest"
+                                   border border-white hover:bg-white/10 text-xs 
+                                   font-mono uppercase tracking-wide"
                     >
                         <Share2 className="w-4 h-4" />
                         {showCopied ? "Copied!" : "Copy Data"}

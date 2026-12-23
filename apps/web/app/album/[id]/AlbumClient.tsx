@@ -76,7 +76,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
         {/* Album Header Section - Brutalist Layout */}
         <div className="flex flex-col md:flex-row gap-8 md:gap-12 mb-12 pb-8 border-b border-foreground/10">
           {/* Album Art - Square with Border */}
-          <div className="relative shrink-0 w-[280px] md:w-[320px] aspect-square border border-foreground/10 overflow-hidden bg-foreground/5">
+          <div className="relative shrink-0 w-[240px] md:w-[300px] aspect-square overflow-hidden rounded-xl bg-foreground/5 shadow-xl">
             {coverUrl ? (
               <Image
                 src={coverUrl}
@@ -98,7 +98,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
           {/* Album Info */}
           <div className="flex-1 min-w-0 space-y-6">
             <div>
-              <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-3">
+              <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono mb-3">
                 Album
               </div>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-medium text-foreground tracking-tight leading-tight mb-4">
@@ -111,7 +111,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
               <div className="flex items-center gap-6 pt-4 border-t border-foreground/10">
                 {year && (
                   <div>
-                    <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-1">
+                    <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono mb-1">
                       Year
                     </div>
                     <div className="text-sm font-mono tabular-nums text-foreground/70">
@@ -120,7 +120,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
                   </div>
                 )}
                 <div>
-                  <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-1">
+                  <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono mb-1">
                     Tracks
                   </div>
                   <div className="text-sm font-mono tabular-nums text-foreground/70">
@@ -128,7 +128,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-1">
+                  <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono mb-1">
                     Duration
                   </div>
                   <div className="text-sm font-mono tabular-nums text-foreground/70">
@@ -142,7 +142,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
             <div className="flex items-center gap-4 pt-2">
               <button
                 onClick={handlePlayAlbum}
-                className="px-6 py-3 border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-all flex items-center gap-2 font-mono uppercase text-xs tracking-widest"
+                className="px-6 py-3 border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-all duration-200 flex items-center gap-2 font-mono uppercase text-xs tracking-wide"
               >
                 {isAlbumPlaying && isPlaying ? (
                   <>
@@ -165,22 +165,22 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
           {/* Table Header */}
           <div className="sticky top-[65px] z-20 bg-background/95 backdrop-blur-xl border-b border-foreground/10">
             <div className="grid grid-cols-[40px_1fr_40px] lg:grid-cols-[50px_1fr_120px_80px_40px_40px] gap-4 px-6 py-3">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+              <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">
                 #
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+              <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">
                 Title
               </span>
-              <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">
+              <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">
                 Album
               </span>
-              <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">
+              <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">
                 Plays
               </span>
-              <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">
+              <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">
                 Time
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">
+              <span className="text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">
 
               </span>
             </div>
@@ -221,7 +221,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
                   {/* Title & Artist */}
                   <div className="min-w-0">
                     <h3
-                      className={`font-medium text-[15px] truncate transition-colors ${isCurrent
+                      className={`font-medium text-sm truncate transition-colors duration-200 ${isCurrent
                         ? "text-foreground"
                         : "text-foreground/90 hover:text-foreground"
                         }`}
@@ -229,7 +229,7 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
                       {getTrackTitle(track)}
                     </h3>
                     <p
-                      className={`text-[13px] truncate transition-colors ${isCurrent
+                      className={`text-sm truncate transition-colors duration-200 ${isCurrent
                         ? "text-foreground/70"
                         : "text-foreground/50 hover:text-foreground/70"
                         }`}
@@ -240,21 +240,21 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
 
                   {/* Album - Hidden on mobile */}
                   <div className="hidden lg:block min-w-0 text-right">
-                    <span className="text-[13px] text-foreground/30 italic truncate block">
+                    <span className="text-sm text-foreground/30 italic truncate block">
                       {album.title}
                     </span>
                   </div>
 
                   {/* Popularity - Hidden on mobile */}
                   <div className="hidden lg:block text-right">
-                    <span className="text-[12px] font-mono text-foreground/40 tabular-nums">
+                    <span className="text-xs font-mono text-foreground/40 tabular-nums">
                       {track.popularity || "-"}
                     </span>
                   </div>
 
                   {/* Duration - Hidden on mobile */}
                   <div className="hidden lg:block text-right">
-                    <span className="text-[12px] font-mono text-foreground/40 tabular-nums">
+                    <span className="text-xs font-mono text-foreground/40 tabular-nums">
                       {formatTime(track.duration)}
                     </span>
                   </div>
@@ -266,10 +266,10 @@ export function AlbumClient({ album, tracks }: AlbumClientProps) {
                         e.stopPropagation();
                         toggleLikeTrack(track);
                       }}
-                      className="p-2 transition-transform active:scale-95 group/heart"
+                      className="p-2 transition-transform duration-200 active:scale-95 group/heart"
                     >
                       <Heart
-                        className={`w-3.5 h-3.5 transition-all ${isLiked(track.id)
+                        className={`w-3.5 h-3.5 transition-all duration-200 ${isLiked(track.id)
                           ? "fill-red-500 text-red-500 scale-110"
                           : "text-foreground/20 group-hover/heart:text-foreground/40 group-hover/heart:scale-110"
                           }`}

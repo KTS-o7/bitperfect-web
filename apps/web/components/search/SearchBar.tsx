@@ -39,7 +39,7 @@ export function SearchBar({
     <form onSubmit={handleSubmit} className="w-full">
       <div className="relative">
         <Search
-          className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors ${
+          className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 ${
             isFocused ? "text-foreground" : ""
           } ${large ? "h-5 w-5" : "h-4 w-4"}`}
         />
@@ -52,7 +52,7 @@ export function SearchBar({
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder}
           disabled={isLoading}
-          className={`w-full rounded-full border bg-foreground/5 pl-11 pr-28 text-foreground placeholder:text-muted-foreground outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`w-full rounded-full border bg-foreground/5 pl-11 pr-28 text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
             large
               ? "py-4 text-base focus:bg-foreground/[0.08]"
               : "py-2.5 text-sm focus:bg-foreground/[0.08]"
@@ -68,7 +68,7 @@ export function SearchBar({
             type="button"
             onClick={handleClear}
             aria-label="Clear search"
-            className="absolute right-[6.5rem] top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
+            className="absolute right-[6.5rem] top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -78,7 +78,7 @@ export function SearchBar({
           type="submit"
           disabled={isLoading || !query.trim()}
           aria-label="Search"
-          className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-foreground px-4 font-semibold text-background transition-opacity hover:opacity-85 disabled:opacity-30"
+          className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-foreground px-4 font-semibold text-background transition-opacity duration-200 hover:opacity-85 disabled:opacity-30"
           style={{ height: large ? 40 : 34 }}
         >
           {isLoading ? (

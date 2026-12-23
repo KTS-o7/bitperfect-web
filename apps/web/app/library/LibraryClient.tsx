@@ -47,7 +47,7 @@ export function LibraryClient() {
                 <div className="flex items-center gap-8 border-b border-foreground/10 mb-8">
                     <button
                         onClick={() => setActiveTab("liked")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-widest transition-all relative ${activeTab === "liked" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "liked" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <Heart className={`w-3.5 h-3.5 ${activeTab === "liked" ? "fill-current" : ""}`} />
@@ -56,7 +56,7 @@ export function LibraryClient() {
                     </button>
                     <button
                         onClick={() => setActiveTab("history")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-widest transition-all relative ${activeTab === "history" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "history" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <History className="w-3.5 h-3.5" />
@@ -65,7 +65,7 @@ export function LibraryClient() {
                     </button>
                     <button
                         onClick={() => setActiveTab("playlists")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-widest transition-all relative ${activeTab === "playlists" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "playlists" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <ListMusic className="w-3.5 h-3.5" />
@@ -80,7 +80,7 @@ export function LibraryClient() {
                 ) : displayedTracks.length > 0 ? (
                     <div className="border border-foreground/10">
                         {/* Header */}
-                        <div className="flex gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02] text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                        <div className="flex gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02] text-xs font-mono uppercase tracking-wide text-foreground/40">
                             <span className="w-8 text-center">#</span>
                             <span className="flex-1">Title</span>
                             <span className="hidden lg:block w-48">Artists</span>
@@ -95,7 +95,7 @@ export function LibraryClient() {
                                     <div
                                         key={`${track.id}-${index}`}
                                         onClick={() => handlePlayTrack(track, displayedTracks, index)}
-                                        className={`flex gap-4 items-center px-6 py-3 border-b border-foreground/10 last:border-0 cursor-pointer transition-all hover:bg-foreground/[0.02] ${isCurrent ? "border-l-4 border-l-foreground pl-[21px]" : "border-l-4 border-l-transparent"
+                                        className={`flex gap-4 items-center px-6 py-3 border-b border-foreground/10 last:border-0 cursor-pointer transition-all duration-200 hover:bg-foreground/[0.02] ${isCurrent ? "border-l-4 border-l-foreground pl-[21px]" : "border-l-4 border-l-transparent"
                                             }`}
                                     >
                                         <div className="w-8 text-center font-mono text-xs text-foreground/40">
@@ -117,11 +117,11 @@ export function LibraryClient() {
                                                     e.stopPropagation();
                                                     toggleLikeTrack(track);
                                                 }}
-                                                className="p-2 transition-transform active:scale-95 group/heart"
+                                                className="p-2 transition-transform duration-200 active:scale-95 group/heart"
                                                 aria-label={isLiked(track.id) ? "Remove from Favorites" : "Add to Favorites"}
                                             >
                                                 <Heart
-                                                    className={`w-3.5 h-3.5 transition-all ${isLiked(track.id)
+                                                    className={`w-3.5 h-3.5 transition-all duration-200 ${isLiked(track.id)
                                                         ? "fill-red-500 text-red-500 scale-110"
                                                         : "text-foreground/20 group-hover/heart:text-foreground/40 group-hover/heart:scale-110"
                                                         }`}
@@ -136,7 +136,7 @@ export function LibraryClient() {
                 ) : (
                     <div className="flex flex-col items-center justify-center py-20 text-foreground/20 border border-dashed border-foreground/10">
                         <Music2 className="w-12 h-12 mb-4" />
-                        <p className="text-sm font-mono uppercase tracking-widest">No tracks found</p>
+                        <p className="text-sm font-mono uppercase tracking-wide">No tracks found</p>
                     </div>
                 )}
             </div>

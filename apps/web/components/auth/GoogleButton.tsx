@@ -9,7 +9,7 @@ export function GoogleButton() {
   return (
     <button
       onClick={loginWithGoogle}
-      className="flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-gray-800 px-4 py-2 text-gray-200 hover:bg-gray-700 transition-colors"
+      className="flex w-full items-center justify-center gap-2 rounded-md border border-gray-600 bg-gray-800 px-4 py-2 text-gray-200 hover:bg-gray-700 transition-colors duration-200"
     >
       <svg className="h-5 w-5" viewBox="0 0 24 24">
         <path

@@ -18,10 +18,10 @@ export function PlaylistList({ onCreateClick }: PlaylistListProps) {
             <button
                 onClick={onCreateClick}
                 className="w-full flex items-center gap-3 p-4 border border-dashed border-foreground/20 
-                           hover:border-foreground/40 transition-colors text-left"
+                           hover:border-foreground/40 transition-colors duration-200 text-left"
             >
                 <Plus className="w-5 h-5 text-foreground/40" />
-                <span className="text-[10px] font-mono uppercase tracking-widest">Create New Playlist</span>
+                <span className="text-xs font-mono uppercase tracking-wide">Create New Playlist</span>
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -41,7 +41,7 @@ function PlaylistCard({ playlist }: { playlist: Playlist }) {
         <Link
             href={`/playlist/${playlist.id}`}
             className="group block p-4 border border-foreground/10 hover:border-foreground/30 
-                       transition-all hover:bg-foreground/[0.02]"
+                       transition-all duration-200 hover:bg-foreground/[0.02]"
         >
             <div className="flex items-start gap-4">
                 <div className={`w-16 h-16 bg-gradient-to-br ${gradientColor} border border-foreground/10 
@@ -65,11 +65,11 @@ function PlaylistCard({ playlist }: { playlist: Playlist }) {
                     <h3 className="text-sm font-medium truncate group-hover:text-foreground/90">
                         {playlist.name}
                     </h3>
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/40 mt-1">
+                    <p className="text-xs font-mono uppercase tracking-wide text-foreground/40 mt-1">
                         {playlist.trackIds.length} tracks
                     </p>
                     {playlist.description && (
-                        <p className="text-[10px] text-foreground/30 truncate mt-1">
+                        <p className="text-xs text-foreground/30 truncate mt-1">
                             {playlist.description}
                         </p>
                     )}

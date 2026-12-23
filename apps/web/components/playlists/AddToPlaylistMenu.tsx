@@ -30,7 +30,7 @@ export function AddToPlaylistMenu({ track, isOpen, onClose }: AddToPlaylistMenuP
                     <button
                         onClick={() => setShowCreateModal(true)}
                         className="w-full flex items-center gap-2 px-3 py-2 text-left 
-                                   hover:bg-white/[0.02] text-[10px] font-mono uppercase tracking-widest"
+                                   hover:bg-white/[0.02] text-xs font-mono uppercase tracking-wide"
                     >
                         <Plus className="w-4 h-4" />
                         Create New Playlist
@@ -39,7 +39,7 @@ export function AddToPlaylistMenu({ track, isOpen, onClose }: AddToPlaylistMenuP
 
                 <div className="max-h-64 overflow-y-auto">
                     {playlists.length === 0 ? (
-                        <div className="p-4 text-center text-[10px] font-mono uppercase tracking-widest text-white/40">
+                        <div className="p-4 text-center text-xs font-mono uppercase tracking-wide text-white/40">
                             No playlists yet
                         </div>
                     ) : (
@@ -48,7 +48,7 @@ export function AddToPlaylistMenu({ track, isOpen, onClose }: AddToPlaylistMenuP
                                 key={playlist.id}
                                 onClick={() => handleAddToPlaylist(playlist.id)}
                                 className="w-full flex items-center gap-2 px-3 py-2 text-left 
-                                           hover:bg-white/[0.02] text-[10px] font-mono uppercase tracking-widest"
+                                           hover:bg-white/[0.02] text-xs font-mono uppercase tracking-wide"
                             >
                                 <ListMusic className="w-4 h-4 text-white/40" />
                                 <span className="flex-1 truncate">{playlist.name}</span>

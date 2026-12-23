@@ -85,7 +85,7 @@ export default function ArchivePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Album, artist or track"
-              className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
+              className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors duration-200 placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
             />
           </form>
 
@@ -109,7 +109,7 @@ export default function ArchivePage() {
             {results.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-4 rounded-lg bg-foreground/[0.03] p-3 transition-colors hover:bg-foreground/[0.07]"
+                className="flex items-center gap-4 rounded-lg bg-foreground/[0.03] p-3 transition-colors duration-200 hover:bg-foreground/[0.07]"
               >
                 <img
                   src={item.coverUrl}
@@ -127,7 +127,7 @@ export default function ArchivePage() {
                 <button
                   onClick={() => handlePlay(item)}
                   disabled={loadingItem === item.id}
-                  className="flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-transform hover:scale-105 disabled:opacity-50"
+                  className="flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-transform duration-200 hover:scale-105 disabled:opacity-50"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {loadingItem === item.id ? "Loading" : "Play"}
