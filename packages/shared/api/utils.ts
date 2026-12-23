@@ -184,10 +184,16 @@ const TIDAL_COVER_BASE_URL = "https://resources.tidal.com/images";
 
 export function getCoverUrl(coverId: string | number | undefined, size: string = "320"): string {
   if (!coverId) return "";
-  
+
   const coverIdStr = String(coverId);
+
+  // Sources outside the hi-fi API hand over a full image URL.
+  if (coverIdStr.startsWith("http://") || coverIdStr.startsWith("https://")) {
+    return coverIdStr;
+  }
+
   const formattedId = coverIdStr.replace(/-/g, "/");
-  
+
   return `${TIDAL_COVER_BASE_URL}/${formattedId}/${size}x${size}.jpg`;
 }
 

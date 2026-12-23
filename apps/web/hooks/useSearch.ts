@@ -2,8 +2,22 @@ import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useCallback } from "react";
 import { useSearchContext } from "@/contexts/SearchContext";
+import {
+  fallbackAlbums,
+  fallbackArtists,
+  fallbackTracks,
+} from "@/lib/fallbackSearch";
 
 type SearchContentType = "tracks" | "albums" | "artists" | "playlists";
+/** The hi-fi mirrors are community-run and usually down. Give them a short
+ *  window to answer, then fall back to Apple previews instead of waiting for
+ *  every dead mirror to time out. */
+const PRIMARY_DEADLINE_MS = 2500;
+
+function deadline<T>(ms: number): Promise<null> {
+  return new Promise((resolve) => setTimeout(() => resolve(null), ms));
+}
+
 
 export function useSearch() {
   const queryClient = useQueryClient();
@@ -15,9 +29,27 @@ export function useSearch() {
     queryFn: async ({ pageParam, signal }) => {
       if (!query) return { items: [], totalNumberOfItems: 0, offset: 0, limit: 0 };
       const offset = pageParam ?? 0;
-      const result = await api.searchTracks(query, { offset, limit: 25, signal });
-      // Override the offset with what we actually requested since API returns wrong offset
-      return { ...result, offset };
+      const primary = api
+        .searchTracks(query, { offset, limit: 25, signal })
+        .then((result) => ({ result }));
+
+      const first = await Promise.race([
+        primary,
+        deadline<typeof primary>(PRIMARY_DEADLINE_MS),
+      ]);
+
+      if (first && first.result.items.length > 0) {
+        // Override the offset with what we actually requested since API returns wrong offset
+        return { ...first.result, offset };
+      }
+
+      const fallback = await fallbackTracks(query, signal);
+      return {
+        items: fallback.items,
+        limit: 25,
+        offset,
+        totalNumberOfItems: fallback.total,
+      };
     },
     getNextPageParam: (lastPage, allPages) => {
       const currentOffset = lastPage.offset ?? 0;
@@ -41,9 +73,27 @@ export function useSearch() {
     queryFn: async ({ pageParam, signal }) => {
       if (!query) return { items: [], totalNumberOfItems: 0, offset: 0, limit: 0 };
       const offset = pageParam ?? 0;
-      const result = await api.searchAlbums(query, { offset, limit: 25, signal });
-      // Override the offset with what we actually requested since API returns wrong offset
-      return { ...result, offset };
+      const primary = api
+        .searchAlbums(query, { offset, limit: 25, signal })
+        .then((result) => ({ result }));
+
+      const first = await Promise.race([
+        primary,
+        deadline<typeof primary>(PRIMARY_DEADLINE_MS),
+      ]);
+
+      if (first && first.result.items.length > 0) {
+        // Override the offset with what we actually requested since API returns wrong offset
+        return { ...first.result, offset };
+      }
+
+      const fallback = await fallbackAlbums(query, signal);
+      return {
+        items: fallback.items,
+        limit: 25,
+        offset,
+        totalNumberOfItems: fallback.total,
+      };
     },
     getNextPageParam: (lastPage) => {
       const currentOffset = lastPage.offset ?? 0;
@@ -64,9 +114,27 @@ export function useSearch() {
     queryFn: async ({ pageParam, signal }) => {
       if (!query) return { items: [], totalNumberOfItems: 0, offset: 0, limit: 0 };
       const offset = pageParam ?? 0;
-      const result = await api.searchArtists(query, { offset, limit: 25, signal });
-      // Override the offset with what we actually requested since API returns wrong offset
-      return { ...result, offset };
+      const primary = api
+        .searchArtists(query, { offset, limit: 25, signal })
+        .then((result) => ({ result }));
+
+      const first = await Promise.race([
+        primary,
+        deadline<typeof primary>(PRIMARY_DEADLINE_MS),
+      ]);
+
+      if (first && first.result.items.length > 0) {
+        // Override the offset with what we actually requested since API returns wrong offset
+        return { ...first.result, offset };
+      }
+
+      const fallback = await fallbackArtists(query, signal);
+      return {
+        items: fallback.items,
+        limit: 25,
+        offset,
+        totalNumberOfItems: fallback.total,
+      };
     },
     getNextPageParam: (lastPage) => {
       const currentOffset = lastPage.offset ?? 0;

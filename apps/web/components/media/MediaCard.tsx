@@ -37,10 +37,15 @@ export function MediaCard({
   playLabel,
   plainImage,
 }: MediaCardProps) {
+  // The image optimizer only accepts hosts we allow-listed. Covers from other
+  // sources (Apple, the Internet Archive) are rendered as plain images.
+  const usePlainImage =
+    plainImage || !imageSrc?.startsWith("https://resources.tidal.com");
+
   const cover = (
     <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-foreground/8 shadow-md transition-shadow duration-200 group-hover:shadow-xl">
       {imageSrc ? (
-        plainImage ? (
+        usePlainImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageSrc}
