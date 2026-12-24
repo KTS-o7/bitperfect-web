@@ -48,6 +48,7 @@
   /* Brand accent */
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+  --color-warning: var(--warning);
 }
 
 /* Our own scale. A plain @theme block (not inline) keeps the variables in the
@@ -167,6 +168,7 @@
   /* Brand accent */
   --brand: #ff6b35;
   --brand-soft: rgba(255, 107, 53, 0.14);
+  --warning: #d97706;
 
   /* Font fallbacks. next/font sets these on <body> at runtime; declaring
      them here keeps the CSS self-contained for anything that reads it

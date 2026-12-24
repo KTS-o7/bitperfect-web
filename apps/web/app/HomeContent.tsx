@@ -6,7 +6,7 @@ import {
   getArchiveHighlights,
   getArchiveTracks,
   toTrack,
-  type SourceItem,
+  type ArchiveItem,
 } from "@bitperfect/shared/sources";
 import { SearchBar } from "@/components/search/SearchBar";
 import { SearchResults } from "@/components/search/SearchResults";
@@ -50,13 +50,14 @@ export function HomeContent() {
   const { setQueue } = useAudioPlayerActions();
 
   const [hasSearched, setHasSearched] = useState(false);
-  const [highlights, setHighlights] = useState<SourceItem[]>([]);
+  const [highlights, setHighlights] = useState<ArchiveItem[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     getArchiveHighlights({ limit: 10 })
       .then((items) => {
-        if (!cancelled) setHighlights(items);
+        // Only the items with loose FLAC files can actually be played.
+        if (!cancelled) setHighlights(items.filter((item) => item.playable !== false));
       })
       .catch(() => {
         // The archive is a bonus shelf: stay quiet if it is unreachable.
@@ -108,7 +109,7 @@ export function HomeContent() {
       .filter((site): site is SiteEntry => Boolean(site));
   }, []);
 
-  const playArchiveItem = async (item: SourceItem) => {
+  const playArchiveItem = async (item: ArchiveItem) => {
     try {
       const files = await getArchiveTracks(item.id);
       if (files.length === 0) return;
@@ -238,7 +239,11 @@ export function HomeContent() {
                     <ShelfCard
                       key={item.id}
                       title={item.title}
-                      subtitle={item.artist ?? "Internet Archive"}
+                      subtitle={
+                        item.trackCount
+                          ? `${item.trackCount} FLAC tracks · ${item.artist ?? "Internet Archive"}`
+                          : item.artist ?? "Internet Archive"
+                      }
                       coverUrl={item.coverUrl}
                       onPlay={() => playArchiveItem(item)}
                     />

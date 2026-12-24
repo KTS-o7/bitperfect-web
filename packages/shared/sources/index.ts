@@ -6,6 +6,9 @@ export {
   searchArchive,
   getArchiveTracks,
   getArchiveHighlights,
+  getArchiveItem,
+  annotateArchiveItems,
+  type ArchiveItem,
 } from "./archive";
 export {
   itunesSource,

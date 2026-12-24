@@ -7,6 +7,13 @@
 
 import type { MusicSource, SourceItem } from "./types";
 
+export interface ArchiveItem extends SourceItem {
+  /** How many FLAC files the item holds. */
+  trackCount?: number;
+  /** False when the files are packed in a zip and cannot be streamed directly. */
+  playable?: boolean;
+}
+
 const ADVANCED_SEARCH = "https://archive.org/advancedsearch.php";
 const METADATA = "https://archive.org/metadata";
 
@@ -24,7 +31,7 @@ async function getJson(url: string, signal?: AbortSignal): Promise<any> {
 export async function searchArchive(
   query: string,
   options: { limit?: number; signal?: AbortSignal } = {}
-): Promise<SourceItem[]> {
+): Promise<ArchiveItem[]> {
   const { limit = 20, signal } = options;
   const trimmed = query.trim();
   if (!trimmed) return [];
@@ -57,6 +64,56 @@ export async function searchArchive(
       downloads: doc.downloads ?? 0,
     },
   }));
+}
+
+/** Look up one item and count the FLAC files it can stream. */
+export async function getArchiveItem(
+  identifier: string,
+  options: { signal?: AbortSignal } = {}
+): Promise<ArchiveItem> {
+  const { signal } = options;
+  const data = await getJson(`${METADATA}/${encodeURIComponent(identifier)}`, signal);
+  const files: any[] = data?.files ?? [];
+  const loose = files.filter(
+    (file) =>
+      file?.name &&
+      /\.flac$/i.test(file.name) &&
+      /flac/i.test(String(file.format ?? ""))
+  );
+
+  return {
+    id: identifier,
+    title: data?.metadata?.title ?? identifier,
+    artist: Array.isArray(data?.metadata?.creator)
+      ? data.metadata.creator[0]
+      : data?.metadata?.creator,
+    coverUrl: `https://archive.org/services/img/${identifier}`,
+    trackCount: loose.length,
+    playable: loose.length > 0,
+  };
+}
+
+/** Annotate the first `limit` results with their track count, in parallel. */
+export async function annotateArchiveItems(
+  items: ArchiveItem[],
+  options: { limit?: number; signal?: AbortSignal } = {}
+): Promise<ArchiveItem[]> {
+  const { limit = 12, signal } = options;
+  const head = items.slice(0, limit);
+  const rest = items.slice(limit);
+
+  const annotated = await Promise.all(
+    head.map(async (item) => {
+      try {
+        const detail = await getArchiveItem(item.id, { signal });
+        return { ...item, trackCount: detail.trackCount, playable: detail.playable };
+      } catch {
+        return { ...item, playable: false };
+      }
+    })
+  );
+
+  return [...annotated, ...rest];
 }
 
 /** Every directly streamable FLAC file of one item. */
@@ -98,7 +155,7 @@ export async function getArchiveTracks(
 /** Most downloaded FLAC items — used for the home shelves. */
 export async function getArchiveHighlights(
   options: { limit?: number; signal?: AbortSignal } = {}
-): Promise<SourceItem[]> {
+): Promise<ArchiveItem[]> {
   const { limit = 10, signal } = options;
 
   const params = new URLSearchParams();
@@ -116,13 +173,16 @@ export async function getArchiveHighlights(
   const data = await getJson(`${ADVANCED_SEARCH}?${params.toString()}`, signal);
   const docs: any[] = data?.response?.docs ?? [];
 
-  return docs.map((doc) => ({
+  const items: ArchiveItem[] = docs.map((doc) => ({
     id: doc.identifier,
     title: doc.title ?? doc.identifier,
     artist: Array.isArray(doc.creator) ? doc.creator[0] : doc.creator,
     coverUrl: `https://archive.org/services/img/${doc.identifier}`,
     meta: { year: doc.year ?? "", downloads: doc.downloads ?? 0 },
   }));
+
+  // Which of these can actually be played: the count of loose FLAC files.
+  return annotateArchiveItems(items, { limit, signal });
 }
 
 export const archiveSource: MusicSource = {
