@@ -62,6 +62,20 @@ The app will be available at `http://localhost:3000`.
 `bun install --frozen-lockfile` is the CI-style install. `bun.lock` is the only
 lockfile in the repo.
 
+### Design checks
+
+React Plumber (pinned) runs as a local pre-commit check so new design drift
+is caught before it lands:
+
+```bash
+git config core.hooksPath .githooks   # once per clone
+bun run design:check                   # the same check by hand
+```
+
+It compares the files a commit touches with the baseline in
+`apps/web/.plumber/ledger.jsonl`, so only new drift fails the commit. It is
+not wired into CI. See [Design Language](docs/DESIGN_LANGUAGE.md).
+
 ## App Routes
 
 | Route | Description |
