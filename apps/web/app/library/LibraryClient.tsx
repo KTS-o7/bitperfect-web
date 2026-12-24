@@ -47,30 +47,27 @@ export function LibraryClient() {
                 <div className="flex items-center gap-8 border-b border-foreground/10 mb-8">
                     <button
                         onClick={() => setActiveTab("liked")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "liked" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 ${activeTab === "liked" ? "bg-foreground/10 text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <Heart className={`w-3.5 h-3.5 ${activeTab === "liked" ? "fill-current" : ""}`} />
                         Liked Tracks ({likedTracks.length})
-                        {activeTab === "liked" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground" />}
                     </button>
                     <button
                         onClick={() => setActiveTab("history")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "history" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 ${activeTab === "history" ? "bg-foreground/10 text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <History className="w-3.5 h-3.5" />
                         History ({history.length})
-                        {activeTab === "history" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground" />}
                     </button>
                     <button
                         onClick={() => setActiveTab("playlists")}
-                        className={`flex items-center gap-2 pb-4 text-xs font-mono uppercase tracking-wide transition-all duration-200 relative ${activeTab === "playlists" ? "text-foreground" : "text-foreground/40 hover:text-foreground/70"
+                        className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 ${activeTab === "playlists" ? "bg-foreground/10 text-foreground" : "text-foreground/40 hover:text-foreground/70"
                             }`}
                     >
                         <ListMusic className="w-3.5 h-3.5" />
                         Playlists
-                        {activeTab === "playlists" && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-foreground" />}
                     </button>
                 </div>
 
@@ -80,7 +77,7 @@ export function LibraryClient() {
                 ) : displayedTracks.length > 0 ? (
                     <div className="border border-foreground/10">
                         {/* Header */}
-                        <div className="flex gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02] text-xs font-mono uppercase tracking-wide text-foreground/40">
+                        <div className="flex gap-4 border-b border-foreground/8 px-6 py-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                             <span className="w-8 text-center">#</span>
                             <span className="flex-1">Title</span>
                             <span className="hidden lg:block w-48">Artists</span>
@@ -134,9 +131,9 @@ export function LibraryClient() {
                         </div>
                     </div>
                 ) : (
-                    <div className="flex flex-col items-center justify-center py-20 text-foreground/20 border border-dashed border-foreground/10">
+                    <div className="flex flex-col items-center justify-center rounded-xl bg-foreground/[0.03] py-20 text-foreground/20">
                         <Music2 className="w-12 h-12 mb-4" />
-                        <p className="text-sm font-mono uppercase tracking-wide">No tracks found</p>
+                        <p className="text-sm font-medium">No tracks found</p>
                     </div>
                 )}
             </div>

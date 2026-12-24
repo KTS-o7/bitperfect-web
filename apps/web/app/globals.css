@@ -48,14 +48,14 @@
   /* Brand accent */
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
-  /* React Plumber proposal f791129d43e6: spacing. Keep what you want, rename or delete the rest. */
-  /* why: Tailwind's numeric scale, kept as yours (drafted) */
-  --spacing: 0.25rem;
 }
 
 /* Our own scale. A plain @theme block (not inline) keeps the variables in the
    CSS, so tools can read them and the utilities stay on the tokens. */
 @theme {
+  /* why: Every spacing utility is a multiple of this step. */
+  --spacing: 0.25rem;
+
   /* why: One type scale for the whole app, so nothing drifts. */
   --text-*: initial;
   --text-xs: 0.75rem;
