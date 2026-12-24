@@ -6,7 +6,7 @@ import {
   getArchiveTracks,
   searchArchive,
   toTrack,
-  type SourceItem,
+  type ArchiveItem,
 } from "@bitperfect/shared/sources";
 import { useAudioPlayerActions } from "@/contexts/AudioPlayerContext";
 import { Header } from "@/components/layout/Header";
@@ -15,7 +15,7 @@ import AppLayout from "@/components/layout/AppLayout";
 export default function ArchivePage() {
   const { setQueue } = useAudioPlayerActions();
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SourceItem[]>([]);
+  const [results, setResults] = useState<ArchiveItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadingItem, setLoadingItem] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -42,13 +42,15 @@ export default function ArchivePage() {
     }
   };
 
-  const handlePlay = async (item: SourceItem) => {
+  const handlePlay = async (item: ArchiveItem) => {
     setLoadingItem(item.id);
     setError(null);
     try {
       const files = await getArchiveTracks(item.id);
       if (files.length === 0) {
-        setError(`"${item.title}" has no directly streamable FLAC files.`);
+        setError(
+          `"${item.title}" has no loose FLAC files — the audio is packed in a zip, so it cannot be streamed.`
+        );
         return;
       }
       const tracks = files.map((file) => toTrack(file, "archive"));
@@ -122,11 +124,19 @@ export default function ArchivePage() {
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {item.artist ?? "Unknown creator"}
                     {item.meta?.year ? ` · ${item.meta.year}` : ""}
+                    {item.trackCount
+                      ? ` · ${item.trackCount} FLAC ${item.trackCount === 1 ? "track" : "tracks"}`
+                      : ""}
                   </p>
+                  {item.playable === false && (
+                    <p className="mt-1 text-xs text-warning/90">
+                      Packed in a zip — not streamable
+                    </p>
+                  )}
                 </div>
                 <button
                   onClick={() => handlePlay(item)}
-                  disabled={loadingItem === item.id}
+                  disabled={loadingItem === item.id || item.playable === false}
                   className="flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-transform duration-200 hover:scale-105 disabled:opacity-50"
                 >
                   <Play className="h-3.5 w-3.5" />

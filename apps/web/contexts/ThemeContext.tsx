@@ -12,25 +12,40 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-// Helper function to get initial theme
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+// The server and the first client render have to agree, otherwise React
+// throws a hydration mismatch. Dark is our default; a stored preference is
+// applied straight after mount.
+const DEFAULT_THEME: Theme = "dark";
 
+function getInitialTheme(): Theme {
+  return DEFAULT_THEME;
+}
+
+function getStoredTheme(): Theme {
   try {
     const storedTheme = localStorage.getItem("theme") as Theme | null;
-    if (storedTheme) return storedTheme;
+    if (storedTheme === "light" || storedTheme === "dark") return storedTheme;
 
     return window.matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
       : "light";
   } catch {
-    return "light";
+    return DEFAULT_THEME;
   }
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Lazy initialization - only runs once
   const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+
+  // Pick up the stored preference after mount (never during render).
+  useEffect(() => {
+    const stored = getStoredTheme();
+    if (stored !== theme) {
+      setThemeState(stored);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Apply theme on mount and when theme changes
   useEffect(() => {
