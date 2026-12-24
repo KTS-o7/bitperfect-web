@@ -40,19 +40,19 @@ export function InstallPrompt() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono uppercase tracking-widest text-white">
+                  <span className="text-xs font-mono uppercase tracking-wide text-white">
                     INSTALL BITPERFECT
                   </span>
                 </div>
 
                 {isIOS ? (
-                  <p className="text-[11px] text-white/60 leading-relaxed">
+                  <p className="text-xs text-white/60 leading-relaxed">
                     Tap{" "}
                     <Share className="w-3 h-3 inline-block mx-0.5 -mt-0.5" />{" "}
                     then &quot;Add to Home Screen&quot; for the best experience
                   </p>
                 ) : (
-                  <p className="text-[11px] text-white/60">
+                  <p className="text-xs text-white/60">
                     Add to home screen for the best experience
                   </p>
                 )}
@@ -63,7 +63,7 @@ export function InstallPrompt() {
                 {!isIOS && (
                   <button
                     onClick={promptInstall}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white text-black text-[10px] font-mono uppercase tracking-widest active:bg-white/90"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white text-black text-xs font-mono uppercase tracking-wide active:bg-white/90"
                   >
                     <Download className="w-3 h-3" />
                     INSTALL
@@ -95,7 +95,7 @@ export function PWAStatusIndicator() {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-50 px-2 py-1 bg-white/10 border border-white/20 text-[9px] font-mono uppercase tracking-wider text-white/60">
+    <div className="fixed bottom-20 right-4 z-50 px-2 py-1 bg-white/10 border border-white/20 text-xs font-mono uppercase tracking-wider text-white/60">
       PWA
     </div>
   );

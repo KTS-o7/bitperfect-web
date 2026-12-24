@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "npx --no-install plumber check --changed --agent --strict-ledger"
+      }
+    ]
+  }
+}

@@ -117,14 +117,14 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                     </div>
 
                     <div className="flex-1">
-                        <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/40 mb-2">
+                        <p className="text-xs font-mono uppercase tracking-wide text-foreground/40 mb-2">
                             Playlist
                         </p>
                         <h1 className="text-3xl font-medium mb-2">{playlist.name}</h1>
                         {playlist.description && (
                             <p className="text-sm text-foreground/60 mb-4">{playlist.description}</p>
                         )}
-                        <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                        <p className="text-xs font-mono uppercase tracking-wide text-foreground/40">
                             {playlist.trackIds.length} tracks
                         </p>
 
@@ -133,8 +133,8 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                                 onClick={handlePlayAll}
                                 disabled={tracks.length === 0}
                                 className="flex items-center gap-2 px-6 py-2 border border-foreground 
-                                           hover:bg-foreground/10 disabled:opacity-50 text-[10px] 
-                                           font-mono uppercase tracking-widest"
+                                           hover:bg-foreground/10 disabled:opacity-50 text-xs 
+                                           font-mono uppercase tracking-wide"
                             >
                                 <Play className="w-4 h-4" />
                                 Play All
@@ -142,8 +142,8 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                             <button
                                 onClick={handleShare}
                                 className="flex items-center gap-2 px-4 py-2 border border-foreground/20 
-                                           hover:border-foreground/40 text-[10px] 
-                                           font-mono uppercase tracking-widest"
+                                           hover:border-foreground/40 text-xs 
+                                           font-mono uppercase tracking-wide"
                             >
                                 <Share2 className="w-4 h-4" />
                                 {tracks.length > 10 ? "QR Code" : "Share"}
@@ -151,8 +151,8 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                             <button
                                 onClick={() => setShowScanner(true)}
                                 className="flex items-center gap-2 px-4 py-2 border border-foreground/20 
-                                           hover:border-foreground/40 text-[10px] 
-                                           font-mono uppercase tracking-widest"
+                                           hover:border-foreground/40 text-xs 
+                                           font-mono uppercase tracking-wide"
                             >
                                 <Camera className="w-4 h-4" />
                                 Scan
@@ -169,7 +169,7 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                                     <div className="absolute right-0 mt-2 w-56 border border-foreground/10 bg-background shadow-lg z-10">
                                         {confirmDelete ? (
                                             <div className="p-3 space-y-2">
-                                                <p className="text-[10px] font-mono uppercase tracking-widest text-foreground/60">
+                                                <p className="text-xs font-mono uppercase tracking-wide text-foreground/60">
                                                     Delete this playlist?
                                                 </p>
                                                 <div className="flex gap-2">
@@ -178,13 +178,13 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                                                             handleDelete();
                                                             setShowMenu(false);
                                                         }}
-                                                        className="flex-1 py-2 bg-red-500 text-white text-[10px] font-mono uppercase tracking-widest hover:bg-red-600 transition-colors"
+                                                        className="flex-1 py-2 bg-red-500 text-white text-xs font-mono uppercase tracking-wide hover:bg-red-600 transition-colors duration-200"
                                                     >
                                                         Delete
                                                     </button>
                                                     <button
                                                         onClick={() => setConfirmDelete(false)}
-                                                        className="flex-1 py-2 border border-foreground/20 text-[10px] font-mono uppercase tracking-widest hover:bg-foreground/5 transition-colors"
+                                                        className="flex-1 py-2 border border-foreground/20 text-xs font-mono uppercase tracking-wide hover:bg-foreground/5 transition-colors duration-200"
                                                     >
                                                         Cancel
                                                     </button>
@@ -194,7 +194,7 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                                             <button
                                                 onClick={() => setConfirmDelete(true)}
                                                 className="w-full flex items-center gap-2 px-4 py-3 text-left text-red-500 
-                                                           hover:bg-foreground/5 text-[10px] font-mono uppercase tracking-widest"
+                                                           hover:bg-foreground/5 text-xs font-mono uppercase tracking-wide"
                                             >
                                                 <Trash2 className="w-4 h-4" />
                                                 Delete Playlist
@@ -209,7 +209,7 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
 
                 <div className="border border-foreground/10">
                     {/* Header */}
-                    <div className="flex gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02] text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                    <div className="flex gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02] text-xs font-mono uppercase tracking-wide text-foreground/40">
                         <span className="w-8 text-center">#</span>
                         <span className="flex-1">Title</span>
                         <span className="hidden lg:block w-48">Artists</span>
@@ -218,7 +218,7 @@ export function PlaylistClient({ playlistId }: PlaylistClientProps) {
                     </div>
 
                     {tracks.length === 0 ? (
-                        <div className="p-8 text-center text-foreground/40 text-[10px] font-mono uppercase tracking-widest">
+                        <div className="p-8 text-center text-foreground/40 text-xs font-mono uppercase tracking-wide">
                             No tracks in this playlist
                         </div>
                     ) : (
@@ -308,10 +308,10 @@ function PlaylistTrackRow({
                         e.stopPropagation();
                         onToggleLike();
                     }}
-                    className="p-2 transition-transform active:scale-95 group/heart"
+                    className="p-2 transition-transform duration-200 active:scale-95 group/heart"
                 >
                     <Heart
-                        className={`w-4 h-4 transition-all ${isLiked
+                        className={`w-4 h-4 transition-all duration-200 ${isLiked
                             ? "fill-red-500 text-red-500 scale-110"
                             : "text-foreground/20 group-hover/heart:text-foreground/40 group-hover/heart:scale-110"
                             }`}
@@ -322,7 +322,7 @@ function PlaylistTrackRow({
                         e.stopPropagation();
                         onRemove();
                     }}
-                    className="p-2 text-foreground/20 hover:text-red-500 transition-colors"
+                    className="p-2 text-foreground/20 hover:text-red-500 transition-colors duration-200"
                 >
                     <Trash2 className="w-4 h-4" />
                 </button>

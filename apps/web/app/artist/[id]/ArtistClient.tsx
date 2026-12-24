@@ -74,7 +74,7 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                     </div>
 
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
-                        <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono mb-3">
+                        <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono mb-3">
                             Artist
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-foreground tracking-tight leading-tight mb-6">
@@ -84,7 +84,7 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                         <div className="flex items-center gap-4">
                             <button
                                 onClick={handlePlayTopTracks}
-                                className="px-6 py-3 border-2 border-foreground bg-foreground text-background hover:bg-transparent hover:text-foreground transition-all flex items-center gap-2 font-mono uppercase text-xs tracking-widest"
+                                className="px-6 py-3 border-2 border-foreground bg-foreground text-background hover:bg-transparent hover:text-foreground transition-all duration-200 flex items-center gap-2 font-mono uppercase text-xs tracking-wide"
                             >
                                 {isArtistPlaying && isPlaying ? (
                                     <>
@@ -108,15 +108,15 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                     {/* Top Tracks */}
                     <section>
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-mono uppercase tracking-widest text-foreground/90">Top Tracks</h2>
+                            <h2 className="text-xl font-mono uppercase tracking-wide text-foreground/90">Top Tracks</h2>
                         </div>
                         <div className="border border-foreground/10">
                             <div className="grid grid-cols-[40px_1fr_40px] lg:grid-cols-[50px_1fr_200px_80px_40px] gap-4 px-6 py-3 border-b border-foreground/10 bg-foreground/[0.02]">
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">#</span>
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">Title</span>
-                                <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40">Album</span>
-                                <span className="hidden lg:block text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right">Time</span>
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40 text-right"></span>
+                                <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">#</span>
+                                <span className="text-xs font-mono uppercase tracking-wide text-foreground/40">Title</span>
+                                <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40">Album</span>
+                                <span className="hidden lg:block text-xs font-mono uppercase tracking-wide text-foreground/40 text-right">Time</span>
+                                <span className="text-xs font-mono uppercase tracking-wide text-foreground/40 text-right"></span>
                             </div>
                             <div>
                                 {artistData.tracks.slice(0, 10).map((track, index) => {
@@ -125,7 +125,7 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                                         <div
                                             key={track.id}
                                             onClick={() => handlePlayTrack(track, index)}
-                                            className={`grid grid-cols-[40px_1fr_40px] lg:grid-cols-[50px_1fr_200px_80px_40px] gap-4 items-center px-6 py-3 border-b border-foreground/10 last:border-0 cursor-pointer transition-all hover:bg-foreground/[0.02] ${isCurrent ? "border-l-4 border-l-foreground pl-[21px]" : "border-l-4 border-l-transparent"
+                                            className={`grid grid-cols-[40px_1fr_40px] lg:grid-cols-[50px_1fr_200px_80px_40px] gap-4 items-center px-6 py-3 border-b border-foreground/10 last:border-0 cursor-pointer transition-all duration-200 hover:bg-foreground/[0.02] ${isCurrent ? "border-l-4 border-l-foreground pl-[21px]" : "border-l-4 border-l-transparent"
                                                 }`}
                                         >
                                             <div className="text-center font-mono text-xs text-foreground/40">
@@ -155,10 +155,10 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                                                         e.stopPropagation();
                                                         toggleLikeTrack(track);
                                                     }}
-                                                    className="p-2 transition-transform active:scale-95 group/heart"
+                                                    className="p-2 transition-transform duration-200 active:scale-95 group/heart"
                                                 >
                                                     <Heart
-                                                        className={`w-3.5 h-3.5 transition-all ${isLiked(track.id)
+                                                        className={`w-3.5 h-3.5 transition-all duration-200 ${isLiked(track.id)
                                                             ? "fill-red-500 text-red-500 scale-110"
                                                             : "text-foreground/20 group-hover/heart:text-foreground/40 group-hover/heart:scale-110"
                                                             }`}
@@ -175,7 +175,7 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                     {/* Albums */}
                     {artistData.albums.length > 0 && (
                         <section>
-                            <h2 className="text-xl font-mono uppercase tracking-widest text-foreground/90 mb-6">Albums</h2>
+                            <h2 className="text-xl font-mono uppercase tracking-wide text-foreground/90 mb-6">Albums</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
                                 {artistData.albums.map((album) => (
                                     <AlbumCard key={album.id} album={album} />
@@ -187,7 +187,7 @@ export function ArtistClient({ artistData }: ArtistClientProps) {
                     {/* EPs & Singles */}
                     {artistData.eps.length > 0 && (
                         <section>
-                            <h2 className="text-xl font-mono uppercase tracking-widest text-foreground/90 mb-6">EPs & Singles</h2>
+                            <h2 className="text-xl font-mono uppercase tracking-wide text-foreground/90 mb-6">EPs & Singles</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
                                 {artistData.eps.map((album) => (
                                     <AlbumCard key={album.id} album={album} />

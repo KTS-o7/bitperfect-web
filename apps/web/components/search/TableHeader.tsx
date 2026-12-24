@@ -8,7 +8,7 @@ export function TableHeader() {
       <div className="grid grid-cols-[50px_40px_1fr_180px_120px_80px_100px] lg:grid-cols-[50px_40px_1fr_180px_120px_80px_100px] md:grid-cols-[40px_40px_1fr_60px] gap-4 px-6 py-3">
         {/* Track Number */}
         <div className="text-center">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             #
           </span>
         </div>
@@ -18,28 +18,28 @@ export function TableHeader() {
 
         {/* Title */}
         <div>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             TITLE
           </span>
         </div>
 
         {/* Album (Desktop only) */}
         <div className="hidden lg:block">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             ALBUM
           </span>
         </div>
 
         {/* Quality (Desktop only) */}
         <div className="hidden lg:block">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             QUALITY
           </span>
         </div>
 
         {/* Duration */}
         <div className="text-right">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             TIME
           </span>
         </div>

@@ -214,20 +214,20 @@ function MobileTrackRow({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
             <h3
-              className={`font-medium text-[15px] truncate ${isCurrentTrack ? "text-foreground" : "text-foreground/90"
+              className={`font-medium text-sm truncate ${isCurrentTrack ? "text-foreground" : "text-foreground/90"
                 }`}
             >
               {getTrackTitle(track)}
             </h3>
             {track.explicit && (
-              <span className="flex-shrink-0 text-[8px] font-bold px-1 py-0.5 border border-foreground/20 text-foreground/50 font-mono">
+              <span className="flex-shrink-0 text-xs font-bold px-1 py-0.5 border border-foreground/20 text-foreground/50 font-mono">
                 E
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[13px] text-foreground/50 truncate">
+            <span className="text-sm text-foreground/50 truncate">
               {displayArtist}
             </span>
           </div>
@@ -235,21 +235,21 @@ function MobileTrackRow({
           {/* Quality badges + Duration row */}
           <div className="flex items-center gap-2 mt-1">
             {hasDolbyAtmos && (
-              <span className="text-[8px] font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
+              <span className="text-xs font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
                 ATMOS
               </span>
             )}
             {hasHiRes && (
-              <span className="text-[8px] font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
+              <span className="text-xs font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
                 HI-RES
               </span>
             )}
             {track.audioQuality && !hasHiRes && (
-              <span className="text-[8px] font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
+              <span className="text-xs font-bold font-mono px-1 py-0.5 border border-foreground/20 text-foreground/50 uppercase">
                 {track.audioQuality}
               </span>
             )}
-            <span className="text-[11px] font-mono text-foreground/40 tabular-nums ml-auto">
+            <span className="text-xs font-mono text-foreground/40 tabular-nums ml-auto">
               {formatTime(track.duration)}
             </span>
           </div>
@@ -294,8 +294,8 @@ function MobileTrackRow({
                 {/* Track info - compact */}
                 <div className="flex items-center gap-2 px-4 py-2 border-b border-white/10">
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13px] font-medium text-white truncate">{getTrackTitle(track)}</div>
-                    <div className="text-[11px] text-white/50 truncate">{displayArtist}</div>
+                    <div className="text-sm font-medium text-white truncate">{getTrackTitle(track)}</div>
+                    <div className="text-xs text-white/50 truncate">{displayArtist}</div>
                   </div>
                 </div>
 
@@ -306,7 +306,7 @@ function MobileTrackRow({
                     className="w-full flex items-center gap-3 px-4 py-2.5 active:bg-white/5"
                   >
                     <Play className="w-4 h-4 text-white/60" />
-                    <span className="text-[13px] text-white">Play Now</span>
+                    <span className="text-sm text-white">Play Now</span>
                   </button>
 
                   <button
@@ -314,7 +314,7 @@ function MobileTrackRow({
                     className="w-full flex items-center gap-3 px-4 py-2.5 active:bg-white/5"
                   >
                     <ListPlus className="w-4 h-4 text-white/60" />
-                    <span className="text-[13px] text-white">Add to Queue</span>
+                    <span className="text-sm text-white">Add to Queue</span>
                   </button>
 
                   <button
@@ -322,7 +322,7 @@ function MobileTrackRow({
                     className="w-full flex items-center gap-3 px-4 py-2.5 active:bg-white/5"
                   >
                     <ListMusic className="w-4 h-4 text-white/60" />
-                    <span className="text-[13px] text-white">Add to Playlist</span>
+                    <span className="text-sm text-white">Add to Playlist</span>
                   </button>
 
                   <button
@@ -335,7 +335,7 @@ function MobileTrackRow({
                     ) : (
                       <Download className="w-4 h-4 text-white/60" />
                     )}
-                    <span className="text-[13px] text-white">
+                    <span className="text-sm text-white">
                       {isThisDownloading ? "Downloading..." : "Download"}
                     </span>
                   </button>
@@ -345,7 +345,7 @@ function MobileTrackRow({
                     className="w-full flex items-center gap-3 px-4 py-2.5 active:bg-white/5"
                   >
                     <Share2 className="w-4 h-4 text-white/60" />
-                    <span className="text-[13px] text-white">Share</span>
+                    <span className="text-sm text-white">Share</span>
                   </button>
                 </div>
 
@@ -353,7 +353,7 @@ function MobileTrackRow({
                 <div className="border-t border-white/10">
                   <button
                     onClick={() => setShowContextMenu(false)}
-                    className="w-full py-2.5 text-[13px] font-medium text-white/60 active:bg-white/5"
+                    className="w-full py-2.5 text-sm font-medium text-white/60 active:bg-white/5"
                   >
                     Cancel
                   </button>

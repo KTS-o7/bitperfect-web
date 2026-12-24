@@ -68,7 +68,7 @@ export default function SitesPage() {
                   resetPaging();
                 }}
                 placeholder="FLAC, Soulseek, OST, radio..."
-                className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
+                className="w-full rounded-full border border-foreground/10 bg-foreground/5 py-2.5 pl-10 pr-4 text-sm outline-none transition-colors duration-200 placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-foreground/[0.08]"
               />
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function SitesPage() {
                   setCategory(cat);
                   resetPaging();
                 }}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   category === cat
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
@@ -108,7 +108,7 @@ export default function SitesPage() {
                 href={site.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group flex flex-col rounded-lg bg-foreground/[0.03] p-4 transition-colors hover:bg-foreground/[0.07]"
+                className="group flex flex-col rounded-lg bg-foreground/[0.03] p-4 transition-colors duration-200 hover:bg-foreground/[0.07]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -117,7 +117,7 @@ export default function SitesPage() {
                       {site.host}
                     </p>
                   </div>
-                  <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+                  <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors duration-200 group-hover:text-foreground" />
                 </div>
 
                 <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
@@ -129,7 +129,7 @@ export default function SitesPage() {
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-foreground/[0.07] px-2 py-0.5 text-[10px] text-muted-foreground"
+                        className="rounded-full bg-foreground/[0.07] px-2 py-0.5 text-xs text-muted-foreground"
                       >
                         {tag}
                       </span>
@@ -144,7 +144,7 @@ export default function SitesPage() {
             <div className="mt-8 flex justify-center">
               <button
                 onClick={() => setVisibleCount((count) => count + 36)}
-                className="border border-foreground/25 px-6 py-3 text-[10px] font-mono uppercase tracking-[0.2em] transition-colors hover:bg-foreground hover:text-background"
+                className="border border-foreground/25 px-6 py-3 text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-200 hover:bg-foreground hover:text-background"
               >
                 Load more ({filtered.length - visibleCount} remaining)
               </button>

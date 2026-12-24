@@ -15,14 +15,14 @@ function AccountSection() {
   if (!isAuthenticated) {
     return (
       <section className="space-y-4">
-        <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/40 border-b border-foreground/10 pb-2">Account</h2>
-        <div className="p-6 border border-foreground/10 bg-foreground/[0.02]">
+        <h2 className="pb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Account</h2>
+        <div className="rounded-xl bg-foreground/[0.03] p-6">
           <p className="text-sm text-foreground/60 mb-4">
             Login to sync your playlists, favorites, and settings across all your devices.
           </p>
           <a
             href="/login"
-            className="inline-block px-4 py-2 bg-foreground text-background hover:bg-foreground/90 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="inline-block rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
           >
             Login or Sign Up
           </a>
@@ -33,8 +33,8 @@ function AccountSection() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/40 border-b border-foreground/10 pb-2">Account</h2>
-      <div className="p-6 border border-foreground/10 bg-foreground/[0.02]">
+      <h2 className="pb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Account</h2>
+      <div className="rounded-xl bg-foreground/[0.03] p-6">
         <div className="flex items-center gap-3 mb-4">
           {user?.user_metadata?.avatar_url ? (
             <img
@@ -43,12 +43,12 @@ function AccountSection() {
               className="h-12 w-12 rounded-full"
             />
           ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background text-lg font-mono uppercase">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-background text-lg font-semibold">
               {user?.email?.[0].toUpperCase() || 'U'}
             </div>
           )}
           <div>
-            <p className="font-mono uppercase tracking-wider text-sm">{user?.user_metadata?.full_name || user?.email?.split('@')[0]}</p>
+            <p className="text-sm font-medium">{user?.user_metadata?.full_name || user?.email?.split('@')[0]}</p>
             <p className="text-xs text-foreground/50 font-mono">{user?.email}</p>
           </div>
         </div>
@@ -57,13 +57,13 @@ function AccountSection() {
           <button
             onClick={triggerSync}
             disabled={isSyncing}
-            className="px-4 py-2 bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02] disabled:opacity-50"
           >
             {isSyncing ? 'Syncing...' : 'Sync Now'}
           </button>
           <button
             onClick={logout}
-            className="px-4 py-2 border border-foreground/20 hover:bg-foreground/5 transition-colors text-[10px] font-mono uppercase tracking-[0.2em]"
+            className="rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-foreground/5"
           >
             Logout
           </button>
@@ -106,7 +106,7 @@ export function SettingsClient() {
 
                     {/* Playback Settings */}
                     <section className="space-y-6">
-                        <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/40 border-b border-foreground/10 pb-2">Playback</h2>
+                        <h2 className="pb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Playback</h2>
 
                         <div className="space-y-8">
                             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -114,12 +114,12 @@ export function SettingsClient() {
                                     <h3 className="text-sm font-medium mb-1">Audio Quality</h3>
                                     <p className="text-xs text-foreground/50">Higher quality uses more data and bandwidth</p>
                                 </div>
-                                <div className="flex border border-foreground/10 p-1">
+                                <div className="flex rounded-full border border-foreground/10 p-1">
                                     {(["LOW", "HIGH", "LOSSLESS"] as const).map((q) => (
                                         <button
                                             key={q}
                                             onClick={() => updateSettings({ quality: q })}
-                                            className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest transition-all ${settings.quality === q
+                                            className={`px-4 py-2 text-xs font-mono uppercase tracking-wide transition-all duration-200 ${settings.quality === q
                                                 ? "bg-foreground text-background"
                                                 : "text-foreground/40 hover:text-foreground/70"
                                                 }`}
@@ -134,7 +134,7 @@ export function SettingsClient() {
 
                     {/* Theme Settings */}
                     <section className="space-y-6">
-                        <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/40 border-b border-foreground/10 pb-2">Appearance</h2>
+                        <h2 className="pb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Appearance</h2>
                         <div className="flex items-center justify-between">
                             <div>
                                 <h3 className="text-sm font-medium mb-1">Theme</h3>
@@ -161,19 +161,19 @@ export function SettingsClient() {
                                  <div className="flex flex-col gap-3">
                                     {confirmClear ? (
                                         <div className="flex flex-wrap items-center gap-3">
-                                            <span className="text-[10px] font-mono uppercase tracking-widest text-red-500">
+                                            <span className="text-xs font-mono uppercase tracking-wide text-red-500">
                                                 This cannot be undone. Are you sure?
                                             </span>
                                             <div className="flex gap-2">
                                                 <button
                                                     onClick={handleClearAll}
-                                                    className="px-4 py-2 bg-red-500 text-white text-[10px] font-mono uppercase tracking-widest hover:bg-red-600 transition-colors"
+                                                    className="px-4 py-2 bg-red-500 text-white text-xs font-mono uppercase tracking-wide hover:bg-red-600 transition-colors duration-200"
                                                 >
                                                     Yes, clear everything
                                                 </button>
                                                 <button
                                                     onClick={() => setConfirmClear(false)}
-                                                    className="px-4 py-2 border border-foreground/20 text-[10px] font-mono uppercase tracking-widest hover:bg-foreground/5 transition-colors"
+                                                    className="px-4 py-2 border border-foreground/20 text-xs font-mono uppercase tracking-wide hover:bg-foreground/5 transition-colors duration-200"
                                                 >
                                                     Cancel
                                                 </button>
@@ -182,7 +182,7 @@ export function SettingsClient() {
                                     ) : (
                                         <button
                                             onClick={() => setConfirmClear(true)}
-                                            className="flex items-center justify-center gap-2 px-6 py-3 border border-red-500/50 text-red-500 hover:bg-red-500 hover:text-white transition-all text-[10px] font-mono uppercase tracking-widest self-start"
+                                            className="flex items-center justify-center gap-2 px-6 py-3 border border-red-500/50 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-200 text-xs font-mono uppercase tracking-wide self-start"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
                                             Clear Everything
@@ -195,7 +195,7 @@ export function SettingsClient() {
                 </div>
 
                 <div className="mt-20 pt-8 border-t border-foreground/10 text-center">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-foreground/20">
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-foreground/20">
                         BITPERFECT • Version 1.0.0
                     </p>
                 </div>

@@ -64,13 +64,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                             {t.type === "error" && <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />}
                             {t.type === "info" && <Info className="w-4 h-4 text-blue-500 shrink-0" />}
 
-                            <span className="flex-1 text-[10px] font-mono uppercase tracking-widest font-bold">
+                            <span className="flex-1 text-xs font-mono uppercase tracking-wide font-bold">
                                 {t.message}
                             </span>
 
                             <button
                                 onClick={() => removeToast(t.id)}
-                                className="hover:bg-foreground/10 p-1 transition-colors"
+                                className="hover:bg-foreground/10 p-1 transition-colors duration-200"
                             >
                                 <X className="w-3.5 h-3.5" />
                             </button>

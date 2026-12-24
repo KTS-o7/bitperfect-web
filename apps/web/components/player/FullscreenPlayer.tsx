@@ -133,7 +133,7 @@ function DesktopSortableQueueItem({
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-foreground/40 tabular-nums">
+      <div className="text-xs font-mono text-foreground/40 tabular-nums">
         {formatTime(track.duration || 0)}
       </div>
     </div>
@@ -198,7 +198,7 @@ function MobileSortableQueueItem({
         ) : (
           <Music2 className="w-6 h-6 text-foreground/20 m-auto" />
         )}
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 active:opacity-100 transition-opacity">
+        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 active:opacity-100 transition-opacity duration-200">
           <Play className="w-5 h-5 text-white fill-white" />
         </div>
       </div>
@@ -352,18 +352,18 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ type: "spring", damping: 30, stiffness: 300 }}
-          className="fixed inset-0 z-[100] bg-background text-foreground overflow-hidden flex flex-col"
+          className="fixed inset-0 z-[100] overflow-hidden rounded-t-3xl bg-background/95 text-foreground shadow-2xl backdrop-blur-2xl flex flex-col"
           style={{ height: "100dvh" }}
         >
           {/* Header - Desktop */}
-          <div className="hidden lg:block relative z-10 border-b border-foreground/10 px-6 py-4 md:px-8">
+          <div className="hidden lg:block relative z-10 border-b border-foreground/8 px-6 py-3 md:px-8">
             <div className="flex items-center justify-between">
               <button
                 onClick={onClose}
-                className="flex items-center gap-2 text-foreground/70 hover:text-foreground transition-colors duration-200"
+                className="flex items-center gap-2 rounded-full px-3 py-2 text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground"
               >
                 <ChevronLeft className="w-5 h-5" />
-                <span className="text-xs font-mono uppercase tracking-widest">
+                <span className="text-sm font-medium">
                   Back
                 </span>
               </button>
@@ -372,9 +372,9 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
               <div className="flex gap-8">
                 <button
                   onClick={() => setActiveTab("queue")}
-                  className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${visibleTab === "queue"
-                    ? "text-foreground"
-                    : "text-foreground/40 hover:text-foreground/70"
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${visibleTab === "queue"
+                    ? "bg-foreground/10 text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                     }`}
                 >
                   Queue
@@ -389,7 +389,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                 {hasLyrics && (
                   <button
                     onClick={() => setActiveTab("lyrics")}
-                    className={`relative pb-2 text-xs font-mono uppercase tracking-widest transition-all ${visibleTab === "lyrics"
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${visibleTab === "lyrics"
                       ? "text-foreground"
                       : "text-foreground/40 hover:text-foreground/70"
                       }`}
@@ -453,7 +453,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                 <div className="space-y-4 lg:space-y-6 w-full">
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
-                      <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono">
+                      <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono">
                         Now Playing
                       </div>
                       <h1 className="text-xl md:text-2xl font-medium text-foreground/90 leading-tight line-clamp-2">
@@ -477,24 +477,24 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                     <div className="mt-6 flex items-center gap-2">
                       <button
                         onClick={() => toggleLikeTrack(currentTrack)}
-                        className="w-10 h-10 flex items-center justify-center transition-transform active:scale-95 group/heart"
+                        className="w-10 h-10 flex items-center justify-center transition-transform duration-200 active:scale-95 group/heart"
                         aria-label={liked ? "Remove from Favorites" : "Add to Favorites"}
                       >
                         <Heart
-                          className={`w-5 h-5 transition-all ${liked ? "fill-red-500 text-red-500 scale-110" : "text-foreground/20 group-hover/heart:text-foreground/50"
+                          className={`w-5 h-5 transition-all duration-200 ${liked ? "fill-red-500 text-red-500 scale-110" : "text-foreground/20 group-hover/heart:text-foreground/50"
                             }`}
                         />
                       </button>
                       <button
                         onClick={() => downloadTrack(currentTrack)}
                         disabled={isCurrentDownloading}
-                        className="w-10 h-10 flex items-center justify-center transition-transform active:scale-95 group/dl"
+                        className="w-10 h-10 flex items-center justify-center transition-transform duration-200 active:scale-95 group/dl"
                         aria-label="Download track"
                       >
                         {isCurrentDownloading ? (
                           <Loader2 className="w-5 h-5 text-foreground/40 animate-spin" />
                         ) : (
-                          <Download className="w-5 h-5 text-foreground/20 group-hover/dl:text-foreground/50 transition-all" />
+                          <Download className="w-5 h-5 text-foreground/20 group-hover/dl:text-foreground/50 transition-all duration-200" />
                         )}
                       </button>
                     </div>
@@ -513,11 +513,11 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                         />
                       </div>
                       <div
-                        className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                         style={{ left: `calc(${progressPercentage}% - 8px)` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-foreground/40 font-mono tabular-nums">
+                    <div className="flex justify-between text-xs text-foreground/40 font-mono tabular-nums">
                       <span>{formatTime(currentTime)}</span>
                       <span>{formatTime(duration)}</span>
                     </div>
@@ -527,7 +527,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                   <div className="flex items-center justify-center gap-8">
                     <button
                       onClick={toggleShuffle}
-                      className={`w-12 h-12 flex items-center justify-center transition-colors ${shuffleActive
+                      className={`w-12 h-12 flex items-center justify-center transition-colors duration-200 ${shuffleActive
                         ? "text-foreground"
                         : "text-foreground/40 hover:text-foreground/70"
                         }`}
@@ -537,14 +537,14 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
 
                     <button
                       onClick={playPrev}
-                      className="w-12 h-12 flex items-center justify-center text-foreground/70 hover:text-foreground transition-all"
+                      className="w-12 h-12 flex items-center justify-center text-foreground/70 hover:text-foreground transition-all duration-200"
                     >
                       <SkipBack className="w-7 h-7 fill-current" />
                     </button>
 
                     <button
                       onClick={togglePlayPause}
-                      className="w-16 h-16 flex items-center justify-center border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-all"
+                      className="w-16 h-16 flex items-center justify-center border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-all duration-200"
                     >
                       {isPlaying ? (
                         <Pause className="w-7 h-7 fill-current" />
@@ -555,14 +555,14 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
 
                     <button
                       onClick={playNext}
-                      className="w-12 h-12 flex items-center justify-center text-foreground/70 hover:text-foreground transition-all"
+                      className="w-12 h-12 flex items-center justify-center text-foreground/70 hover:text-foreground transition-all duration-200"
                     >
                       <SkipForward className="w-7 h-7 fill-current" />
                     </button>
 
                     <button
                       onClick={toggleRepeat}
-                      className={`w-12 h-12 flex items-center justify-center transition-colors ${repeatMode !== "off"
+                      className={`w-12 h-12 flex items-center justify-center transition-colors duration-200 ${repeatMode !== "off"
                         ? "text-foreground"
                         : "text-foreground/40 hover:text-foreground/70"
                         }`}
@@ -587,7 +587,7 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                   onDragEnd={handleDragEnd}
                 >
                   <div className="flex-1 overflow-y-auto">
-                    <div className="text-[9px] tracking-widest uppercase text-foreground/40 font-mono px-6 sticky top-0 bg-background py-4 z-10 flex items-center justify-between">
+                    <div className="text-xs tracking-wide uppercase text-foreground/40 font-mono px-6 sticky top-0 bg-background py-4 z-10 flex items-center justify-between">
                       <span>Up Next ({queue.length - currentQueueIndex - 1})</span>
                       <span className="text-foreground/30">Drag to reorder</span>
                     </div>
@@ -682,18 +682,18 @@ export function FullscreenPlayer({ isOpen, onClose }: FullscreenPlayerProps) {
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button
                         onClick={() => toggleLikeTrack(currentTrack)}
-                        className="w-10 h-10 flex items-center justify-center transition-transform active:scale-95"
+                        className="w-10 h-10 flex items-center justify-center transition-transform duration-200 active:scale-95"
                         aria-label={liked ? "Remove from Favorites" : "Add to Favorites"}
                       >
                         <Heart
-                          className={`w-6 h-6 transition-all ${liked ? "fill-red-500 text-red-500" : "text-foreground/20"
+                          className={`w-6 h-6 transition-all duration-200 ${liked ? "fill-red-500 text-red-500" : "text-foreground/20"
                             }`}
                         />
                       </button>
                       <button
                         onClick={() => downloadTrack(currentTrack)}
                         disabled={isCurrentDownloading}
-                        className="w-10 h-10 flex items-center justify-center transition-transform active:scale-95"
+                        className="w-10 h-10 flex items-center justify-center transition-transform duration-200 active:scale-95"
                         aria-label="Download track"
                       >
                         {isCurrentDownloading ? (

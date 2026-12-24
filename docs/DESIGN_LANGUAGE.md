@@ -666,5 +666,26 @@ interface. The tokens in `apps/web/app/globals.css` are the source of truth.
 
 ### Drift checks
 
-`npx plumber check` ([React Plumber](https://react-plumber.com)) reports
-styling values that are not on these tokens. It is not wired into CI yet.
+[React Plumber](https://react-plumber.com) is pinned at `0.10.0` and runs as a
+**local pre-commit check**, not in CI:
+
+```
+git config core.hooksPath .githooks    # once, on your clone
+bun run design:check                    # the same check by hand
+```
+
+The check is scoped to the files a commit touches and compares them with the
+baseline in `apps/web/.plumber/ledger.jsonl`, so only NEW drift fails a commit.
+The baseline records the debt we have today (693 places); the restyle above
+already cleared 763 of them.
+
+Because the tool ships fast, the version is pinned exactly and the install
+goes through Bun's own 14 day minimum-release-age policy. A broken tool never
+blocks work: the hook only fails on exit code 1 (findings), not on 2 (the
+tool could not run).
+
+To accept a deliberate exception:
+
+```
+bunx plumber --root apps/web ledger accept --rule <rule> --site "<file>:<line>" --why "..."
+```

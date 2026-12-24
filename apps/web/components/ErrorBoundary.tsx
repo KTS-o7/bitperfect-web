@@ -35,19 +35,19 @@ export class ErrorBoundary extends Component<Props, State> {
                             <h2 className="text-xl font-mono uppercase tracking-tighter font-bold">System Error</h2>
                         </div>
 
-                        <p className="text-xs font-mono uppercase tracking-widest text-foreground/60 leading-relaxed">
+                        <p className="text-xs font-mono uppercase tracking-wide text-foreground/60 leading-relaxed">
                             Something went wrong. The application encountered an unexpected state and needs to be reset.
                         </p>
 
                         <div className="p-4 bg-foreground/5 border border-foreground/10">
-                            <p className="text-[10px] font-mono text-foreground/40 break-all">
+                            <p className="text-xs font-mono text-foreground/40 break-all">
                                 {this.state.error?.message || "Unknown error occurred"}
                             </p>
                         </div>
 
                         <button
                             onClick={() => window.location.reload()}
-                            className="w-full py-4 border-2 border-foreground bg-foreground text-background hover:bg-transparent hover:text-foreground transition-all flex items-center justify-center gap-2 font-mono uppercase text-xs tracking-widest font-bold"
+                            className="w-full py-4 border-2 border-foreground bg-foreground text-background hover:bg-transparent hover:text-foreground transition-all duration-200 flex items-center justify-center gap-2 font-mono uppercase text-xs tracking-wide font-bold"
                         >
                             <RefreshCcw className="w-4 h-4" />
                             Reboot System

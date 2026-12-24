@@ -41,7 +41,7 @@ export const QualityBadge = React.memo(({ quality, onClick, minimal = false }: Q
       onClick={onClick}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className={`px-1.5 py-0.5 rounded-sm text-[8px] font-bold tracking-wider transition-all cursor-pointer hover:brightness-110 ${colorClasses} border border-foreground/10 inline-flex`}
+      className={`px-1.5 py-0.5 rounded-sm text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer hover:brightness-110 ${colorClasses} border border-foreground/10 inline-flex`}
       aria-label={`Audio quality: ${quality}${bitrate ? ` at ${bitrate}kbps` : ""}. Click to view details.`}
       role="button"
       tabIndex={0}

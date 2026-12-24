@@ -58,7 +58,7 @@ function SearchResultCard({
       whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.05)" }}
       transition={{ duration: 0.15 }}
       style={{ willChange: "background-color" }}
-      className={`group relative flex items-center gap-4 px-4 py-3 rounded-xl transition-all w-full cursor-pointer
+      className={`group relative flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 w-full cursor-pointer
         ${
           isCurrentTrack
             ? "bg-foreground/[0.08]"
@@ -112,25 +112,25 @@ function SearchResultCard({
       {/* Track Info */}
       <div className="flex-1 min-w-0 flex flex-col justify-center gap-1">
         <div className="flex items-center gap-2">
-            <h3 className={`font-semibold text-base truncate transition-colors ${isCurrentTrack ? "text-foreground" : "text-foreground/90"}`}>
+            <h3 className={`font-semibold text-base truncate transition-colors duration-200 ${isCurrentTrack ? "text-foreground" : "text-foreground/90"}`}>
               {getTrackTitle(track)}
             </h3>
             {isExplicit && (
-                <span className="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded bg-foreground/10 text-foreground/60">E</span>
+                <span className="shrink-0 text-xs font-bold px-1.5 py-0.5 rounded bg-foreground/10 text-foreground/60">E</span>
             )}
         </div>
         <div className="flex items-center gap-2 text-sm text-foreground/50">
-           <span className="truncate hover:text-foreground/70 transition-colors">
+           <span className="truncate hover:text-foreground/70 transition-colors duration-200">
                {displayArtist}
            </span>
            {/* Quality Badges - Inline */}
            {hasDolbyAtmos && (
-             <span className="shrink-0 text-[8px] font-bold px-1.5 py-0.5 bg-foreground/10 text-foreground/70 rounded">
+             <span className="shrink-0 text-xs font-bold px-1.5 py-0.5 bg-foreground/10 text-foreground/70 rounded">
                ATMOS
              </span>
            )}
            {hasHiRes && (
-             <span className="shrink-0 text-[8px] font-bold px-1.5 py-0.5 bg-foreground/10 text-foreground/70 rounded">
+             <span className="shrink-0 text-xs font-bold px-1.5 py-0.5 bg-foreground/10 text-foreground/70 rounded">
                HI-RES
              </span>
            )}
@@ -138,12 +138,12 @@ function SearchResultCard({
       </div>
 
       {/* Album (Hidden on small screens) */}
-      <div className="hidden lg:flex flex-1 min-w-0 items-center text-sm text-foreground/40 truncate group-hover:text-foreground/60 transition-colors">
+      <div className="hidden lg:flex flex-1 min-w-0 items-center text-sm text-foreground/40 truncate group-hover:text-foreground/60 transition-colors duration-200">
         {track.album?.title}
       </div>
 
       {/* Duration */}
-      <div className="shrink-0 text-sm font-mono text-foreground/40 w-12 text-right group-hover:text-foreground/60 transition-colors">
+      <div className="shrink-0 text-sm font-mono text-foreground/40 w-12 text-right group-hover:text-foreground/60 transition-colors duration-200">
         {formatTime(track.duration)}
       </div>
     </motion.div>

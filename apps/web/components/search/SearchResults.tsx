@@ -117,7 +117,7 @@ export function SearchResults({
       />
 
       <div className="mb-2 px-1 mt-6">
-        <div className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+        <div className="text-xs font-mono uppercase tracking-wide text-foreground/40">
           {totalNumberOfItems !== undefined ? (
             <>
               {totalNumberOfItems.toLocaleString()} {contentType}

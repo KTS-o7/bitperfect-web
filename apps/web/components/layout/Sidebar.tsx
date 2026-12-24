@@ -32,7 +32,7 @@ export function Sidebar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-background">
             <AudioLines className="h-4 w-4" />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">bitperfect</span>
+          <span className="text-sm font-semibold tracking-tight">bitperfect</span>
         </Link>
       </div>
 
@@ -44,7 +44,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
                 active
                   ? "bg-foreground/10 text-foreground"
                   : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
@@ -60,7 +60,7 @@ export function Sidebar() {
       </nav>
 
       <div className="px-6 pb-6 pt-4">
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           Lossless audio, ad-free.
         </p>
       </div>

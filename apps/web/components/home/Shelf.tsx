@@ -20,7 +20,7 @@ export function Shelf({
         {href && (
           <Link
             href={href}
-            className="flex items-center gap-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="flex items-center gap-0.5 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             See all
             <ChevronRight className="h-4 w-4" />

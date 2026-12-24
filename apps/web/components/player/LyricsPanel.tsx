@@ -53,13 +53,13 @@ export function LyricsPanel({
 
  return (
   <div id="lyrics-panel" className={cn("lyrics-panel", className)}>
-   <div className="lyrics-header flex items-center justify-between p-4 border-b border-foreground/10">
+   <div className="flex items-center justify-between p-4 border-b border-foreground/10">
     <h3 className="text-lg font-bold text-foreground">Lyrics</h3>
-    <div className="lyrics-controls flex gap-2">
+    <div className="flex gap-2">
      {lyrics?.subtitles && track && (
       <button
        onClick={downloadLrc}
-       className="btn-icon p-2 hover:bg-foreground/10 rounded-full transition-colors text-foreground/70 hover:text-foreground"
+       className="p-2 hover:bg-foreground/10 rounded-full transition-colors duration-200 text-foreground/70 hover:text-foreground"
        title="Download LRC"
       >
        <Download size={18} />
@@ -69,7 +69,7 @@ export function LyricsPanel({
       <button
        id="close-lyrics-btn"
        onClick={onClose}
-       className="btn-icon p-2 hover:bg-foreground/10 rounded-full transition-colors text-foreground/70 hover:text-foreground"
+       className="p-2 hover:bg-foreground/10 rounded-full transition-colors duration-200 text-foreground/70 hover:text-foreground"
       >
        <X size={18} />
       </button>
@@ -94,7 +94,7 @@ export function LyricsPanel({
          key={index}
          ref={isActive ? activeLineRef : null}
          className={cn(
-          "lyrics-line synced-line text-base md:text-lg font-medium text-left transition-colors duration-200 cursor-pointer hover:text-foreground/80",
+          "synced-line text-base md:text-lg font-medium text-left transition-colors duration-200 cursor-pointer hover:text-foreground/80",
           isActive && "active text-foreground font-semibold",
           isUpcoming && "upcoming text-foreground/60",
           isPast && " text-foreground/20",

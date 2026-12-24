@@ -86,7 +86,7 @@ const getCoverUrlFn = (size: "large" | "thumb" = "large") => {
    {/* Close Button - Minimal */}
    <button
     onClick={onClose}
-    className="absolute top-8 right-8 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-background/20 text-foreground/60 hover:text-foreground hover:bg-background/40 backdrop-blur-md transition-all"
+    className="absolute top-8 right-8 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-background/20 text-foreground/60 hover:text-foreground hover:bg-background/40 backdrop-blur-md transition-all duration-200"
     title="Close Lyrics"
    >
     <svg
@@ -127,7 +127,7 @@ const getCoverUrlFn = (size: "large" | "thumb" = "large") => {
         <p className="text-sm opacity-70">{error}</p>
         <button
          onClick={onClose}
-         className="px-6 py-2 rounded-full border border-foreground/20 hover:bg-foreground/10 transition-colors text-sm"
+         className="px-6 py-2 rounded-full border border-foreground/20 hover:bg-foreground/10 transition-colors duration-200 text-sm"
         >
          Go Back
         </button>
@@ -172,7 +172,7 @@ const getCoverUrlFn = (size: "large" | "thumb" = "large") => {
            "text-left transition-all duration-500 ease-[cubic-bezier(0.25,0.4,0.25,1)] cursor-pointer select-none origin-left w-full",
            isActive
             ? "text-3xl md:text-4xl font-bold text-foreground scale-100 opacity-100 translate-x-0"
-            : "text-xl md:text-3xl font-semibold text-foreground/40 blur-[1px] scale-95 opacity-60 hover:text-foreground/70 hover:opacity-100 hover:blur-0",
+            : "text-xl md:text-3xl font-semibold text-foreground/40 blur-[1px] scale-95 opacity-60 hover:text-foreground/70 hover:opacity-100 hover:blur-none",
           )}
           onClick={() => onSeek?.(line.time)}
          >
@@ -190,7 +190,7 @@ const getCoverUrlFn = (size: "large" | "thumb" = "large") => {
        </p>
        <button
         onClick={onClose}
-        className="px-6 py-2 rounded-full border border-foreground/20 hover:bg-foreground/10 transition-colors text-sm"
+        className="px-6 py-2 rounded-full border border-foreground/20 hover:bg-foreground/10 transition-colors duration-200 text-sm"
        >
         Go Back
        </button>

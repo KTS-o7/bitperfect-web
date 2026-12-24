@@ -42,16 +42,16 @@ export function MobileNav() {
               key={tab.id}
               href={tab.href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1.5 transition-colors ${
+              className={`flex flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1.5 transition-colors duration-200 ${
                 active ? "text-foreground" : "text-muted-foreground"
               }`}
             >
               <Icon
-                className={`h-[22px] w-[22px] transition-colors ${
+                className={`h-[22px] w-[22px] transition-colors duration-200 ${
                   active ? "text-brand" : ""
                 }`}
               />
-              <span className="text-[10px] font-medium">{tab.label}</span>
+              <span className="text-xs font-medium">{tab.label}</span>
             </Link>
           );
         })}
